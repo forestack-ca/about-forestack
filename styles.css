@@ -1,0 +1,814 @@
+/* ============================================================
+   Forestack Pitch Deck v2 — styled on the forestack-brand skill
+   Tokens, reset, and component CSS lifted from the brand kit.
+   1920×1080 canvas; deck-stage handles scaling + print.
+   ============================================================ */
+
+/* ---------- 1. Brand tokens (verbatim from forestack-brand/assets/tokens.css) ---------- */
+:root {
+  --bone:           #F0EDE5;
+  --bone-2:         #EAE6DB;
+  --bone-3:         #DFDACB;
+  --bone-line:      rgba(20, 18, 28, 0.08);
+  --bone-line-2:    rgba(20, 18, 28, 0.16);
+
+  --ink:            #0E0C14;
+  --ink-2:          #14121C;
+  --ink-3:          #1F1C28;
+  --ink-line:       rgba(240, 237, 229, 0.10);
+  --ink-line-2:     rgba(240, 237, 229, 0.18);
+
+  --t1:             #15131C;
+  --t2:             #4F4B59;
+  --t3:             #87838E;
+  --t4:             rgba(20, 18, 28, 0.36);
+
+  --d1:             #F0EDE5;
+  --d2:             #B8B5C0;
+  --d3:             #7A7682;
+  --d4:             rgba(240, 237, 229, 0.34);
+
+  --accent:         #2547D6;
+  --accent-bright:  #6B8AF0;
+  --accent-soft:    rgba(37, 71, 214, 0.10);
+  --copper:         #B8835A;
+  --live:           #5BB87C;
+
+  --gutter:         28px;
+
+  --expo:           cubic-bezier(0.16, 1, 0.3, 1);
+  --quart:          cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ---------- 2. Base reset ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+*::selection { background: var(--accent); color: var(--bone); }
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html, body {
+  background: var(--bone);
+  color: var(--t1);
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  font-feature-settings: 'ss01';
+  overflow: hidden;
+}
+
+em { font-style: normal; font-weight: inherit; color: var(--accent); }
+.accent { color: var(--accent); }
+.ink .accent, .ink em { color: var(--accent-bright); }
+
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; transition: color 0.3s var(--expo); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- 3. Deck-stage section sizing ---------- */
+deck-stage section {
+  width: 1920px;
+  height: 1080px;
+  background: var(--bone);
+  color: var(--t1);
+  position: relative;
+  overflow: hidden;
+  font-feature-settings: 'ss01';
+}
+
+deck-stage section.ink {
+  background: var(--ink);
+  color: var(--d1);
+}
+
+deck-stage section.ink p { color: var(--d2); }
+
+/* Atmospheric gradients on ink slides — barely-perceptible, brand signature */
+deck-stage section.ink::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 1200px 800px at 12% 8%, rgba(107, 138, 240, 0.10), transparent 65%),
+    radial-gradient(ellipse 1000px 700px at 92% 96%, rgba(184, 131, 90, 0.06), transparent 70%);
+  z-index: 0;
+}
+
+deck-stage section > * { position: relative; z-index: 1; }
+
+/* ---------- 4. Slide structure ---------- */
+.slide-pad {
+  position: absolute;
+  inset: 0;
+  padding: 120px 112px 100px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- 5. Brand kicker (replaces old eyebrow) ---------- */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--t3);
+  text-transform: uppercase;
+  margin-bottom: 36px;
+}
+.kicker .rom {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  font-feature-settings: 'tnum';
+}
+.kicker .bar {
+  width: 36px;
+  height: 1px;
+  background: var(--bone-line-2);
+  display: inline-block;
+}
+.ink .kicker { color: var(--d3); }
+.ink .kicker .rom { color: var(--accent-bright); }
+.ink .kicker .bar { background: var(--ink-line-2); }
+
+/* ---------- 6. Type scale (mapped to brand spec, sized for 1920px) ---------- */
+.hero-h1 {
+  font-size: 156px;
+  line-height: 1.04;
+  letter-spacing: -0.044em;
+  font-weight: 600;
+  color: var(--d1);
+  text-wrap: balance;
+}
+
+.display {
+  font-size: 88px;
+  line-height: 0.98;
+  letter-spacing: -0.034em;
+  font-weight: 600;
+  color: var(--t1);
+  text-wrap: balance;
+}
+.ink .display { color: var(--d1); }
+
+.display-md {
+  font-size: 72px;
+  line-height: 1.0;
+  letter-spacing: -0.030em;
+  font-weight: 600;
+  color: var(--t1);
+  text-wrap: balance;
+}
+.ink .display-md { color: var(--d1); }
+
+.cta-h {
+  font-size: 200px;
+  line-height: 0.92;
+  letter-spacing: -0.040em;
+  font-weight: 600;
+  color: var(--d1);
+}
+
+.lede {
+  font-size: 32px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: var(--t2);
+  letter-spacing: -0.008em;
+  text-wrap: pretty;
+  max-width: 1380px;
+}
+.ink .lede { color: var(--d2); }
+
+.hero-sub {
+  font-size: 26px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--d2);
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+  max-width: 1180px;
+}
+
+/* ---------- 7. Numbered rows (problem / step / benefit lists) ---------- */
+.num-row {
+  display: grid;
+  grid-template-columns: 88px 1fr 2fr;
+  gap: 56px;
+  align-items: baseline;
+  padding: 28px 0;
+  border-top: 1px solid var(--bone-line-2);
+}
+.num-row:last-child { border-bottom: 1px solid var(--bone-line-2); }
+
+.num-row .n {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  font-feature-settings: 'tnum';
+}
+.num-row h3 {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1.2;
+  color: var(--t1);
+}
+.num-row p {
+  font-size: 22px;
+  line-height: 1.5;
+  color: var(--t2);
+}
+
+.ink .num-row { border-top-color: var(--ink-line-2); }
+.ink .num-row:last-child { border-bottom-color: var(--ink-line-2); }
+.ink .num-row .n { color: var(--accent-bright); }
+.ink .num-row h3 { color: var(--d1); }
+.ink .num-row p { color: var(--d2); }
+
+/* Vertical (single-column) numbered list */
+.num-row.vert {
+  grid-template-columns: 88px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+.num-row.vert .body h3 { margin-bottom: 8px; }
+.num-row.vert .body p { font-size: 21px; }
+
+.num-row.vert.hero {
+  border-top: 2px solid var(--accent);
+}
+.ink .num-row.vert.hero {
+  border-top-color: var(--accent-bright);
+}
+
+/* ---------- 8. Stepper (approach slide) ---------- */
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 56px;
+  position: relative;
+}
+.stepper .track {
+  position: absolute;
+  top: 27px;
+  left: 56px;
+  right: 56px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent) 25%, var(--bone-line-2) 70%, var(--bone-line-2) 100%);
+  z-index: 0;
+}
+.stepper .chev {
+  position: absolute;
+  top: 18px;
+  width: 20px;
+  height: 20px;
+  transform: translateX(-10px);
+  z-index: 1;
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+}
+.step .box {
+  width: 96px;
+  height: 56px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  position: relative;
+  z-index: 2;
+  font-feature-settings: 'tnum';
+}
+.step.active .box {
+  background: var(--accent);
+  color: var(--bone);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.25) inset, 0 6px 14px -4px rgba(37,71,214,0.4);
+}
+.step.next .box {
+  background: var(--bone);
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+}
+.step.idle .box {
+  background: var(--bone);
+  border: 1.5px solid var(--bone-line-2);
+  color: var(--t3);
+}
+.step h3 {
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: -0.022em;
+  font-weight: 600;
+  color: var(--t1);
+}
+.step p {
+  font-size: 22px;
+  line-height: 1.45;
+  color: var(--t2);
+}
+
+/* ---------- 9. Canvas-chrome card (signature container) ---------- */
+.canvas-chrome {
+  background: var(--bone);
+  border: 1px solid var(--bone-line-2);
+  border-radius: 8px;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.6) inset,
+    0 14px 36px -20px rgba(20,18,28,0.14),
+    0 2px 8px -4px rgba(20,18,28,0.04);
+  padding: 32px 36px;
+  position: relative;
+  overflow: hidden;
+  color: var(--t1);
+}
+.canvas-chrome::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(20,18,28,0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20,18,28,0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse 78% 70% at 50% 50%, #000 18%, transparent 92%);
+  mask-image: radial-gradient(ellipse 78% 70% at 50% 50%, #000 18%, transparent 92%);
+  pointer-events: none;
+  z-index: 0;
+}
+.canvas-chrome > * { position: relative; z-index: 1; }
+
+/* Dark canvas-chrome variant for ink slides */
+.canvas-chrome.dark {
+  background: var(--ink-2);
+  border-color: var(--ink-line-2);
+  color: var(--d1);
+  box-shadow:
+    0 1px 0 rgba(240,237,229,0.04) inset,
+    0 14px 36px -20px rgba(0,0,0,0.5);
+}
+.canvas-chrome.dark::before {
+  background-image:
+    linear-gradient(to right, rgba(240,237,229,0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(240,237,229,0.04) 1px, transparent 1px);
+}
+
+/* ---------- 10. Stage row (pipeline list inside canvas-chrome) ---------- */
+.stage-row {
+  display: grid;
+  grid-template-columns: 40px 1fr auto 26px;
+  gap: 18px;
+  align-items: center;
+  background: #FBFAF6;
+  border: 1px solid var(--bone-line);
+  border-radius: 6px;
+  padding: 14px 18px;
+  font-family: 'Space Grotesk', sans-serif;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 1px 2px rgba(20,18,28,0.03);
+}
+.stage-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.stage-icon.hero {
+  background: var(--accent);
+  color: var(--bone);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.25) inset, 0 4px 10px -4px rgba(37,71,214,0.4);
+}
+.stage-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--t1);
+  letter-spacing: -0.01em;
+  margin-bottom: 2px;
+}
+.stage-meta {
+  font-size: 13px;
+  color: var(--t3);
+  font-feature-settings: 'tnum';
+}
+.stage-count {
+  text-align: right;
+  font-feature-settings: 'tnum';
+}
+.stage-count-num {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--t1);
+  letter-spacing: -0.014em;
+}
+.stage-count-label {
+  display: block;
+  font-size: 11px;
+  color: var(--t3);
+  font-weight: 500;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.stage-check {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(91,184,124,0.16);
+  color: #2F7044;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.stage-row.hero {
+  background: linear-gradient(180deg, var(--accent-soft), rgba(37,71,214,0.02));
+  border-color: rgba(37,71,214,0.22);
+}
+.stage-row.hero .stage-count-num { color: var(--accent); }
+
+/* ---------- 11. Live pulse dot ---------- */
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--live);
+  box-shadow: 0 0 0 0 rgba(91,184,124,0.6);
+  animation: livePulse 2.4s var(--expo) infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+@keyframes livePulse {
+  0%   { box-shadow: 0 0 0 0 rgba(91,184,124,0.45); }
+  70%  { box-shadow: 0 0 0 8px rgba(91,184,124,0); }
+  100% { box-shadow: 0 0 0 0 rgba(91,184,124,0); }
+}
+
+/* ---------- 12. Status badge / accent dot ---------- */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(91,184,124,0.12);
+  color: #2F7044;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  padding: 5px 12px 5px 11px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+/* ---------- 13. Pill button (CTA) ---------- */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 30px 18px 32px;
+  background: var(--ink);
+  color: var(--bone);
+  border-radius: 999px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  transition: transform 0.4s var(--expo), background 0.4s var(--expo), box-shadow 0.4s var(--expo);
+}
+.btn-pill:hover {
+  transform: translateY(-2px);
+  background: var(--accent);
+  box-shadow: 0 18px 40px -18px rgba(37,71,214,0.6);
+}
+.btn-pill .arrow {
+  display: inline-block;
+  transition: transform 0.4s var(--expo);
+  font-size: 22px;
+  line-height: 1;
+}
+.btn-pill:hover .arrow { transform: translateX(4px); }
+
+.btn-pill.ghost {
+  background: transparent;
+  color: var(--d1);
+  border: 1px solid rgba(240,237,229,0.28);
+}
+.btn-pill.ghost:hover {
+  background: rgba(240,237,229,0.06);
+  border-color: var(--accent-bright);
+  color: var(--d1);
+  box-shadow: 0 18px 40px -18px rgba(91,122,233,0.35);
+}
+
+.ink .btn-pill:not(.ghost) {
+  background: var(--d1);
+  color: var(--ink);
+}
+.ink .btn-pill:not(.ghost):hover {
+  background: var(--accent-bright);
+  color: var(--d1);
+  box-shadow: 0 18px 40px -18px rgba(91,122,233,0.7);
+}
+
+/* ---------- 14. Engage card (pricing) ---------- */
+.engage-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+}
+.engage-card {
+  background: var(--bone);
+  border: 1px solid var(--bone-line-2);
+  border-radius: 6px;
+  padding: 48px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  font-family: 'Space Grotesk', sans-serif;
+  transition: transform 0.6s var(--expo), box-shadow 0.6s var(--expo), border-color 0.4s var(--expo);
+}
+.engage-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(20,18,28,0.22);
+  box-shadow: 0 30px 60px -30px rgba(20,18,28,0.18);
+}
+.engage-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--bone-line);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.engage-eyebrow .ec-num { color: var(--accent); font-feature-settings: 'tnum'; }
+.engage-eyebrow .ec-label { color: var(--t1); }
+.engage-eyebrow .ec-meta { margin-left: auto; color: var(--t3); }
+
+.engage-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.ep-num {
+  font-weight: 600;
+  font-size: 72px;
+  line-height: 1;
+  letter-spacing: -0.034em;
+  color: var(--t1);
+  font-feature-settings: 'tnum';
+}
+.ep-unit {
+  font-weight: 500;
+  font-size: 22px;
+  color: var(--t2);
+  white-space: nowrap;
+}
+
+.engage-lede {
+  font-size: 22px;
+  line-height: 1.5;
+  color: var(--t1);
+  max-width: 44ch;
+}
+
+.engage-list .el-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--t3);
+  margin-bottom: 16px;
+}
+.engage-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.engage-list li {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--t2);
+  padding-left: 22px;
+  position: relative;
+}
+.engage-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 13px;
+  width: 12px;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* ---------- 15. Trust strip ---------- */
+.trust {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 28px 0 0;
+  border-top: 1px solid var(--ink-line);
+}
+.trust .label {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--d3);
+  text-transform: uppercase;
+}
+.trust-marks {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  flex-wrap: wrap;
+}
+.trust-marks img { height: 32px; opacity: 1; }
+.trust-text {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+  color: var(--d1);
+}
+.trust-text.italic {
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  font-size: 24px;
+}
+
+/* ---------- 16. Discipline columns (about slide) ---------- */
+.disciplines {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  align-items: stretch;
+}
+.discipline {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 32px;
+  background: var(--bone);
+  border: 1px solid var(--bone-line-2);
+  border-radius: 8px;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.6) inset,
+    0 14px 36px -20px rgba(20,18,28,0.10),
+    0 2px 8px -4px rgba(20,18,28,0.04);
+}
+.discipline .label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  color: var(--t3);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.discipline .label .n { color: var(--accent); font-feature-settings: 'tnum'; }
+.discipline h3 {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1.18;
+  color: var(--t1);
+}
+.discipline p {
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--t2);
+}
+
+/* ---------- 17. Contact grid (let's talk slide) ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  max-width: 1500px;
+  border-top: 1px solid var(--ink-line-2);
+  border-bottom: 1px solid var(--ink-line-2);
+}
+.contact-grid .cell {
+  padding: 40px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.contact-grid .cell + .cell { border-left: 1px solid var(--ink-line-2); }
+.contact-grid .cell .label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--d3);
+  text-transform: uppercase;
+}
+.contact-grid .cell a {
+  font-size: 36px;
+  font-weight: 500;
+  letter-spacing: -0.018em;
+  color: var(--d1);
+}
+.contact-grid .cell a:hover { color: var(--accent-bright); }
+
+.cta-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+/* ---------- 18. Footer brand statement ---------- */
+.footer-brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--d3);
+}
+.footer-brand .dot {
+  color: var(--d4);
+  margin: 0 10px;
+  font-weight: 300;
+}
+
+/* ---------- 19. Utility ---------- */
+.flex { display: flex; }
+.col { flex-direction: column; }
+.grow { flex: 1; min-height: 0; }
+.gap-sm { gap: 16px; }
+.gap-md { gap: 32px; }
+.gap-lg { gap: 56px; }
+.between { justify-content: space-between; }
+.center { justify-content: center; align-items: center; }
+.items-end { align-items: flex-end; }
+.items-start { align-items: flex-start; }
+.items-center { align-items: center; }
+.items-baseline { align-items: baseline; }
+.mt-auto { margin-top: auto; }
+.text-right { text-align: right; }
+.rule { height: 1px; background: var(--bone-line-2); width: 100%; }
+.ink .rule { background: var(--ink-line-2); }
+
+/* ---------- 20. Link arrow (inline CTA on dark CTA slide) ---------- */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--d1);
+  letter-spacing: -0.005em;
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.3s var(--expo);
+}
+.link-arrow::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left center;
+  transform: scaleX(0.4);
+  opacity: 0.45;
+  transition: transform 0.5s var(--expo), opacity 0.3s var(--expo);
+}
+.link-arrow:hover::after { transform: scaleX(1); opacity: 1; }
+.link-arrow .arrow { display: inline-block; transition: transform 0.4s var(--expo); }
+.link-arrow:hover .arrow { transform: translateX(4px); }

@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Forestack — Pitch Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<style id="lakehouse-diagram-styles">
+/* Lakehouse diagram — colors re-grounded in brand tokens (ink + accent-bright) */
+.lakehouse-diagram {
+  --lh-bg:           var(--ink);
+  --lh-surface:      var(--ink-2);
+  --lh-surface-2:    var(--ink-3);
+  --lh-surface-3:    #292534;
+  --lh-border:       var(--ink-line);
+  --lh-border-mid:   rgba(240, 237, 229, 0.14);
+  --lh-border-strong: rgba(240, 237, 229, 0.22);
+  --lh-text:         var(--d1);
+  --lh-text-mid:     var(--d2);
+  --lh-text-muted:   var(--d3);
+  --lh-text-faint:   var(--d4);
+  --lh-accent:       var(--accent-bright);
+  --lh-accent-2:     #8FA5F2;
+  --lh-accent-3:     #B0BFF5;
+  --lh-accent-soft:  rgba(107, 138, 240, 0.14);
+  --lh-accent-line:  rgba(143, 165, 242, 0.55);
+  --lh-green:        var(--live);
+  --lh-copper:       var(--copper);
+}
+.lakehouse-diagram * { box-sizing: border-box; margin: 0; padding: 0; }
+
+.lakehouse-diagram .canvas {
+  position: relative;
+  width: 1500px;
+  height: 920px;
+  margin: 0 auto;
+}
+.lakehouse-diagram .svg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.lakehouse-diagram .group {
+  position: absolute;
+  border: 1px dashed var(--lh-border-strong);
+  border-radius: 14px;
+  z-index: 2;
+}
+.lakehouse-diagram .group .group-label {
+  position: absolute;
+  top: -9px;
+  left: 14px;
+  background: var(--lh-bg);
+  padding: 0 8px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--lh-text-mid);
+  font-family: 'Space Grotesk', sans-serif;
+}
+.lakehouse-diagram .group .group-label .num {
+  color: var(--lh-accent);
+  margin-right: 4px;
+  font-feature-settings: 'tnum';
+}
+.lakehouse-diagram .platform {
+  position: absolute;
+  left: 180px;
+  top: 20px;
+  width: 1110px;
+  height: 860px;
+  border: 1px solid var(--lh-border-mid);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse 600px 200px at 50% 0%, rgba(107, 138, 240, 0.07), transparent 70%),
+    var(--lh-surface);
+  z-index: 0;
+}
+.lakehouse-diagram .platform-title {
+  position: absolute;
+  left: 180px;
+  top: 6px;
+  width: 1110px;
+  text-align: center;
+  z-index: 3;
+  pointer-events: none;
+}
+.lakehouse-diagram .platform-title span {
+  background: var(--lh-bg);
+  padding: 0 16px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--lh-text-mid);
+}
+.lakehouse-diagram .platform-title span b {
+  color: var(--lh-text);
+  font-weight: 500;
+  margin: 0 4px;
+}
+.lakehouse-diagram .platform-title .corner {
+  color: var(--lh-accent);
+  font-weight: 400;
+}
+.lakehouse-diagram .card {
+  position: absolute;
+  background: var(--lh-surface-2);
+  border: 1px solid var(--lh-border);
+  border-radius: 12px;
+  padding: 14px;
+  z-index: 3;
+  transition: border-color 0.25s var(--expo), transform 0.25s var(--expo), background 0.25s var(--expo);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lakehouse-diagram .card:hover {
+  border-color: var(--lh-accent);
+  background: var(--lh-surface-3);
+  transform: translateY(-1px);
+}
+.lakehouse-diagram .card .icon {
+  width: 22px; height: 22px;
+  color: var(--lh-text-mid);
+  display: flex; align-items: center; justify-content: center;
+}
+.lakehouse-diagram .card .icon svg {
+  width: 100%; height: 100%;
+  stroke: currentColor; fill: none;
+  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+}
+.lakehouse-diagram .card:hover .icon { color: var(--lh-accent-2); }
+.lakehouse-diagram .card .label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--lh-text);
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  font-family: 'Space Grotesk', sans-serif;
+}
+.lakehouse-diagram .card .meta {
+  font-size: 10.5px;
+  color: var(--lh-text-muted);
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+.lakehouse-diagram .card .meta .num {
+  color: var(--lh-accent);
+  margin-right: 4px;
+}
+.lakehouse-diagram .node {
+  position: absolute;
+  background: var(--lh-surface-2);
+  border: 1px solid var(--lh-border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  z-index: 3;
+  text-align: center;
+  transition: border-color 0.25s var(--expo);
+}
+.lakehouse-diagram .node:hover { border-color: var(--lh-accent); }
+.lakehouse-diagram .node .node-tag {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  color: var(--lh-accent-2);
+  margin-bottom: 3px;
+  letter-spacing: 0.02em;
+}
+.lakehouse-diagram .node .node-name {
+  font-size: 13px;
+  color: var(--lh-text);
+  font-weight: 500;
+  letter-spacing: -0.003em;
+  font-family: 'Space Grotesk', sans-serif;
+}
+.lakehouse-diagram .node.raw .node-tag { color: var(--lh-copper); }
+.lakehouse-diagram .node.mart {
+  border-color: var(--lh-accent-line);
+  background: linear-gradient(180deg, rgba(107, 138, 240, 0.10), rgba(107, 138, 240, 0.02));
+}
+.lakehouse-diagram .orchestration {
+  position: absolute;
+  left: 200px;
+  top: 88px;
+  width: 1070px;
+  height: 44px;
+  background: linear-gradient(180deg, #1A1722, #100E18);
+  border: 1px solid var(--lh-border-mid);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  z-index: 3;
+}
+.lakehouse-diagram .orchestration .title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11.5px;
+  letter-spacing: 0.22em;
+  color: var(--lh-text);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.lakehouse-diagram .orchestration .sep { color: var(--lh-text-faint); font-size: 10px; }
+.lakehouse-diagram .orchestration .item {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  color: var(--lh-text-muted);
+  letter-spacing: 0.04em;
+}
+.lakehouse-diagram .lakehouse-cap {
+  position: absolute;
+  left: 200px;
+  top: 626px;
+  width: 1070px;
+  text-align: center;
+  z-index: 3;
+}
+.lakehouse-diagram .lakehouse-cap span {
+  background: var(--lh-surface);
+  padding: 0 14px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--lh-text-mid);
+}
+.lakehouse-diagram .lakehouse-cap span b { color: var(--lh-text); font-weight: 500; }
+.lakehouse-diagram .lakehouse {
+  position: absolute;
+  left: 200px;
+  top: 656px;
+  width: 1070px;
+  height: 170px;
+  background: var(--lh-surface-2);
+  border: 1px solid var(--lh-border-mid);
+  border-radius: 14px;
+  padding: 0;
+  z-index: 3;
+  display: flex;
+}
+.lakehouse-diagram .lakehouse .col {
+  flex: 1;
+  padding: 20px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.lakehouse-diagram .lakehouse .col.governance { flex: 0 0 38%; }
+.lakehouse-diagram .lakehouse .col + .col { border-left: 1px solid var(--lh-border); }
+.lakehouse-diagram .lakehouse .col-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--lh-border);
+}
+.lakehouse-diagram .lakehouse .col-title .name {
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--lh-text);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+}
+.lakehouse-diagram .lakehouse .col-title .sub {
+  color: var(--lh-text-muted);
+  letter-spacing: 0.02em;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 10.5px;
+}
+.lakehouse-diagram .lakehouse .row {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.lakehouse-diagram .lakehouse .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--lh-text);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  font-family: 'Space Grotesk', sans-serif;
+}
+.lakehouse-diagram .lakehouse .chip .meta {
+  color: var(--lh-text-muted);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  margin-left: 4px;
+  letter-spacing: 0.02em;
+}
+.lakehouse-diagram .lakehouse .chip .dot { display: inline-block; flex-shrink: 0; }
+.lakehouse-diagram .lakehouse .chip .dot.delta { width: 10px; height: 10px; background: var(--lh-accent); clip-path: polygon(50% 8%, 100% 92%, 0 92%); }
+.lakehouse-diagram .lakehouse .chip .dot.parquet { width: 9px; height: 9px; background: var(--lh-accent-3); border-radius: 50%; }
+.lakehouse-diagram .lakehouse .chip .dot.iceberg { width: 9px; height: 9px; background: #4ED1D8; border-radius: 50%; }
+.lakehouse-diagram .lakehouse .chip .dot.unity { width: 9px; height: 9px; background: var(--lh-copper); border-radius: 50%; }
+.lakehouse-diagram .lakehouse .col-foot {
+  color: var(--lh-text-muted);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  margin-top: auto;
+  padding-top: 8px;
+}
+.lakehouse-diagram .section-label {
+  position: absolute;
+  color: var(--lh-text-mid);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  z-index: 3;
+}
+.lakehouse-diagram .section-label .num {
+  color: var(--lh-accent);
+  margin-right: 6px;
+}
+
+/* SVG flow line color overrides — repaint the inline strokes to brand tokens */
+.lakehouse-diagram .svg-layer [stroke="#2E5BF0"] { stroke: var(--lh-accent); }
+.lakehouse-diagram .svg-layer [fill="#2E5BF0"]   { fill: var(--lh-accent); }
+.lakehouse-diagram .svg-layer [stroke="#3D3D44"] { stroke: var(--lh-border-mid); }
+.lakehouse-diagram .svg-layer [fill="#3D3D44"]   { fill: var(--lh-border-mid); }
+.lakehouse-diagram .svg-layer [stroke="#6E6E78"] { stroke: var(--lh-text-muted); }
+.lakehouse-diagram .svg-layer [fill="#6E6E78"]   { fill: var(--lh-text-muted); }
+
+@keyframes dash { to { stroke-dashoffset: -16; } }
+.lakehouse-diagram .svg-layer .flow-line { animation: dash 4s linear infinite; }
+
+.lakehouse-diagram-wrap {
+  position: absolute;
+  top: 320px; left: 60px; right: 60px; bottom: 60px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.lakehouse-diagram {
+  width: 1500px; height: 920px;
+  flex: none;
+  transform: scale(0.76);
+  transform-origin: center center;
+}
+</style>
+
+<script type="application/json" id="speaker-notes">
+[
+  "Forestack builds the foundation your business and AI run on. Data, systems, and the AI layer at the intersection of finance, marketing, and sales. Turning intelligence into decisions.",
+  "We've shipped the modern data stack into production: enterprise platforms with hundreds of millions of users, global games studios with high-volume telemetry, and SaaS scaling past fifty million ARR. Three disciplines under one roof: engineering, data science, analytics.",
+  "It's not the AI that fails. It's the data underneath. 87% of AI projects never make it to production. Three failure modes you can predict: data you can't trust, infrastructure built for the wrong job, every project starting from zero.",
+  "Foundation first. Then AI. Four steps in order. Trust your data, modernize the infrastructure, build a shared foundation, then deploy AI. Skip a step and the rest collapses.",
+  "Step one: make your data trustworthy. AI doesn't question bad data. It scales it. Duplicates, gaps, conflicting definitions. None of this mattered when it fed spreadsheets. Now it does.",
+  "Step two: a lakehouse architecture built for AI consumption. Most companies' data architecture was designed for dashboards. AI needs something different: real-time pipelines, schemas modeled for machine consumption, governance baked in.",
+  "Step three: one data layer every project runs on. End the painful find-clean-stitch cycle. One unified, governed foundation, and every new project compounds on it.",
+  "Step four: now AI stops being a science experiment. With the foundation in place, models start delivering results leadership can act on. Forecasts, churn prevention, marketing mix, conversational analytics.",
+  "Five roles, one partner. All the data capability your stage needs, without standing up an in-house team. Five-hundred-thousand-a-year in salaries becomes four-thousand-a-month, starting month one.",
+  "Your problem becomes mine. I've built the data function inside multiple companies: the models behind GTM strategy, the forecasts CFOs defended to boards. We bring that same dedication to every client.",
+  "Engage on your terms. Two ways to work together: dedicated data team, starting at four-thousand a month, or project-based work scoped to a single step.",
+  "Start with a complimentary review. We walk through your stack and the highest-leverage opportunities. You leave with an honest read, whether or not we work together.",
+  "Let's talk. forestack dot ca. mark at forestack dot ca. Five-eight-one, three-oh-five, six-five-eight-nine."
+]
+</script>
+</head>
+<body>
+<script src="deck-stage.js"></script>
+
+<deck-stage width="1920" height="1080">
+
+  <!-- ============ SLIDE 1: TITLE (INK) ============ -->
+  <section class="ink" data-label="01 Title">
+    <div class="slide-pad" style="padding: 90px 112px 90px;">
+
+      <!-- top: wordmark + nav CTA -->
+      <div class="flex between items-center">
+        <img src="assets/forestack-logo-white.svg" alt="Forestack" style="height: 32px;" />
+        <span class="kicker" style="margin: 0;">
+          <span class="live-dot"></span>
+          <span>Data and AI Infrastructure Agency</span>
+        </span>
+      </div>
+
+      <!-- center: hero h1 (locked, 3-line, accent on lines 2–3) + subtitle -->
+      <div class="grow flex col" style="justify-content: center; gap: 56px; max-width: 1620px;">
+        <h1 class="hero-h1">
+          The foundation<br/>
+          <span class="accent">your business</span><br/>
+          <span class="accent">&amp; AI run on.</span>
+        </h1>
+        <p class="hero-sub">
+          We build the data, systems, and AI layer at the intersection of finance, marketing, and sales, turning intelligence into decisions.
+        </p>
+      </div>
+
+      <!-- bottom: trust strip + footer brand statement -->
+      <div class="flex col" style="gap: 26px;">
+        <div class="trust">
+          <span class="label">Trusted by</span>
+          <div class="trust-marks">
+            <img src="assets/logo-duda-white.png?v=2" alt="Duda" />
+            <img src="assets/logo-dcbel-white.png?v=2" alt="dcbel" />
+            <img src="assets/logo-rebrandly-white.png?v=2" alt="Rebrandly" style="height: 28px;" />
+            <img src="assets/logo-rennai-white.png?v=2" alt="Rennaï" style="height: 28px;" />
+            <span class="trust-text">MENĒ</span>
+            <span class="trust-text italic">Métanoïa</span>
+          </div>
+        </div>
+        <div class="flex between items-center">
+          <span class="footer-brand">A senior data &amp; AI agency.<span class="dot">·</span>Founder-led.<span class="dot">·</span>Embedded.</span>
+          <span class="footer-brand">forestack.ca</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 2: ABOUT (BONE) ============ -->
+  <section data-label="02 About">
+    <div class="slide-pad">
+      <span class="kicker"><span class="rom">№ 02</span><span class="bar"></span><span>About</span></span>
+
+      <h2 class="display" style="margin-bottom: 28px;">
+        We bring the modern data stack.<br/>To <em>production</em>.
+      </h2>
+
+      <p class="lede" style="max-width: 1500px;">
+        We've shipped the modern data stack inside companies running production workloads at scale: enterprise data platforms serving hundreds of millions of users, global games studios with high-volume telemetry, and SaaS scaling past $50M+ ARR.
+      </p>
+
+      <!-- Three discipline cards -->
+      <div class="disciplines" style="margin-top: auto;">
+
+        <article class="discipline">
+          <div class="label"><span class="n">01</span> &nbsp;·&nbsp; Data Engineering</div>
+          <h3>Pipelines, lakehouses,<br/>real-time ingestion.</h3>
+          <p>Built inside enterprise data platforms serving institutions with hundreds of millions of users.</p>
+        </article>
+
+        <article class="discipline">
+          <div class="label"><span class="n">02</span> &nbsp;·&nbsp; Data Science &amp; ML</div>
+          <h3>Production models,<br/>forecasting, anomaly detection.</h3>
+          <p>Shipped at a global games studio operating high-volume player and telemetry data.</p>
+        </article>
+
+        <article class="discipline">
+          <div class="label"><span class="n">03</span> &nbsp;·&nbsp; Analytics &amp; Forecasting</div>
+          <h3>Modeling for production use,<br/>GTM and revenue forecasting.</h3>
+          <p>Built inside a $50M+ ARR SaaS, at the intersection of sales, marketing, and finance.</p>
+        </article>
+
+      </div>
+
+      <!-- Selected work logos -->
+      <div style="margin-top: 48px; display: flex; gap: 40px; align-items: center; flex-wrap: wrap; padding-top: 28px; border-top: 1px solid var(--bone-line);">
+        <span class="kicker" style="margin: 0;"><span>Selected work</span></span>
+        <img src="assets/logo-duda.png?v=2"     style="height: 26px;" alt="Duda" />
+        <img src="assets/logo-dcbel.png?v=2"    style="height: 26px;" alt="dcbel" />
+        <img src="assets/logo-rebrandly.png?v=2" style="height: 22px;" alt="Rebrandly" />
+        <img src="assets/logo-rennai.png?v=2"   style="height: 22px;" alt="Rennaï" />
+        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; color: var(--t1); font-weight: 600; letter-spacing: 0.04em;">MENĒ</span>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-style: italic; color: var(--t1); font-weight: 400; letter-spacing: -0.01em;">Métanoïa</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 3: PROBLEM (INK) ============ -->
+  <section class="ink" data-label="03 Problem">
+    <div class="slide-pad">
+      <span class="kicker"><span class="rom">№ 03</span><span class="bar"></span><span>The Problem</span></span>
+
+      <h2 class="display" style="font-size: 100px; line-height: 0.98; letter-spacing: -0.038em; max-width: 1620px;">
+        It's not the AI that fails.<br/>
+        It's <span class="accent">the data underneath</span>.
+      </h2>
+
+      <p class="lede" style="margin-top: 48px; max-width: 1500px;">
+        Every company is racing to ship AI. Yet 87% of those projects never make it to production. Almost none of them stopped to check what's underneath.
+      </p>
+
+      <div style="margin-top: auto;">
+        <div class="num-row">
+          <span class="n">01</span>
+          <h3>Data you can't trust.</h3>
+          <p>Duplicates, gaps, conflicting numbers. AI doesn't question bad data. It uses it. At scale.</p>
+        </div>
+        <div class="num-row">
+          <span class="n">02</span>
+          <h3>Infrastructure for the wrong job.</h3>
+          <p>Built for reports, not for AI. The expectations changed; the foundation didn't.</p>
+        </div>
+        <div class="num-row">
+          <span class="n">03</span>
+          <h3>Every project starts at zero.</h3>
+          <p>No shared foundation, no compounding. Weeks of cleaning, stitching, fixing the same data. Months instead of weeks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 4: APPROACH (BONE) — locked header ============ -->
+  <section data-label="04 Approach">
+    <div class="slide-pad">
+      <span class="kicker"><span class="rom">№ 04</span><span class="bar"></span><span>Our Approach</span></span>
+
+      <h2 class="display" style="margin-bottom: 24px;">
+        Foundation first. <em>Then AI.</em>
+      </h2>
+      <p class="lede" style="max-width: 1300px;">A foundation, then everything that runs on it. Skip a step and the rest collapses.</p>
+
+      <div class="stepper" style="margin-top: auto;">
+        <div class="track"></div>
+        <svg class="chev" style="left: 25%;" viewBox="0 0 20 20" fill="none">
+          <path d="M6 4 L14 10 L6 16" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg class="chev" style="left: 50%;" viewBox="0 0 20 20" fill="none">
+          <path d="M6 4 L14 10 L6 16" stroke="var(--bone-line-2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg class="chev" style="left: 75%;" viewBox="0 0 20 20" fill="none">
+          <path d="M6 4 L14 10 L6 16" stroke="var(--bone-line-2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <div class="step active">
+          <div class="box">01</div>
+          <h3>Make your data<br/>trustworthy</h3>
+          <p>Validate and govern your data so AI isn't amplifying bad inputs at scale.</p>
+        </div>
+
+        <div class="step next">
+          <div class="box">02</div>
+          <h3>Modernize your<br/>infrastructure</h3>
+          <p>Redesign how your data is stored, moved, and managed. For AI, not just reporting.</p>
+        </div>
+
+        <div class="step idle">
+          <div class="box">03</div>
+          <h3>Build the shared<br/>foundation</h3>
+          <p>One reliable data layer every future project runs on. Your team never starts from zero again.</p>
+        </div>
+
+        <div class="step idle">
+          <div class="box">04</div>
+          <h3>Deploy AI, ML<br/>&amp; automation</h3>
+          <p>With the foundation in place, build the models and workflows that drive real business outcomes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 5: STEP 1 — TRUST (BONE) ============ -->
+  <section data-label="05 Step 1 — Trust">
+    <div class="slide-pad">
+      <div class="flex col gap-sm" style="max-width: 1100px;">
+        <span class="kicker" style="margin-bottom: 18px;"><span class="rom">Step 01</span><span class="bar"></span><span>Trust</span></span>
+        <h2 class="display-md">Make your data<br/>trustworthy.</h2>
+        <p class="lede" style="font-size: 24px; max-width: 880px; margin-top: 16px;">
+          AI doesn't question bad data. It scales it. Duplicates, gaps, conflicting definitions. None of this mattered when it fed spreadsheets. It does now. <span style="color: var(--t1); font-weight: 500;">We start here.</span>
+        </p>
+      </div>
+
+      <div style="margin-top: 56px; display: grid; grid-template-columns: 1.05fr 1.4fr; gap: 48px; align-items: start;">
+
+        <div style="display: flex; flex-direction: column;">
+          <div class="num-row vert" style="padding: 20px 0;">
+            <span class="n">01</span>
+            <div class="body">
+              <h3>Quality &amp; validation</h3>
+              <p>Automated dedupe, anomaly detection, consistency checks across the layer.</p>
+            </div>
+          </div>
+          <div class="num-row vert" style="padding: 20px 0;">
+            <span class="n">02</span>
+            <div class="body">
+              <h3>Source auditing</h3>
+              <p>Trace where bad data enters and fix at the root, not downstream.</p>
+            </div>
+          </div>
+          <div class="num-row vert" style="padding: 20px 0;">
+            <span class="n">03</span>
+            <div class="body">
+              <h3>Governance &amp; ownership</h3>
+              <p>Locked definitions, access controls. Same numbers across teams.</p>
+            </div>
+          </div>
+          <div class="num-row vert" style="padding: 20px 0;">
+            <span class="n">04</span>
+            <div class="body">
+              <h3>Tracking &amp; instrumentation</h3>
+              <p>Clean collection from day one. No amount of cleaning fixes wrong capture later.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- right: canvas-chrome card with stage rows -->
+        <div class="canvas-chrome" style="padding: 28px 32px;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 18px; border-bottom: 1px solid var(--bone-line); margin-bottom: 18px;">
+            <div style="display: flex; align-items: center; gap: 14px;">
+              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--t3);">forestack / dbt</span>
+              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 13px; color: var(--t3); font-feature-settings: 'tnum';">run #1247</span>
+            </div>
+            <span class="status-badge">
+              <span class="live-dot"></span>
+              <span>Passing</span>
+            </span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div class="stage-row">
+              <div class="stage-icon">
+                <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="2.5" y="3" width="11" height="2.5" rx="0.6"/>
+                  <rect x="2.5" y="6.75" width="11" height="2.5" rx="0.6"/>
+                  <rect x="2.5" y="10.5" width="11" height="2.5" rx="0.6"/>
+                </svg>
+              </div>
+              <div>
+                <div class="stage-name">Staging</div>
+                <div class="stage-meta">stg_stripe · stg_hubspot · stg_salesforce · 5 sources</div>
+              </div>
+              <div class="stage-count">
+                <span class="stage-count-num">23</span>
+                <span class="stage-count-label">models</span>
+              </div>
+              <div class="stage-check">
+                <svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6 L5 8.5 L9.5 3.5"/></svg>
+              </div>
+            </div>
+
+            <div class="stage-row">
+              <div class="stage-icon">
+                <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="4" cy="4" r="1.5"/><circle cx="12" cy="4" r="1.5"/><circle cx="8" cy="12" r="1.5"/>
+                  <path d="M5 5 L7 11 M11 5 L9 11"/>
+                </svg>
+              </div>
+              <div>
+                <div class="stage-name">Dimensions &amp; Facts</div>
+                <div class="stage-meta">dim_customers · fct_revenue_daily · fct_activity_30d</div>
+              </div>
+              <div class="stage-count">
+                <span class="stage-count-num">17</span>
+                <span class="stage-count-label">models</span>
+              </div>
+              <div class="stage-check">
+                <svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6 L5 8.5 L9.5 3.5"/></svg>
+              </div>
+            </div>
+
+            <div class="stage-row">
+              <div class="stage-icon">
+                <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M2 8 a6 6 0 0 1 12 0 a6 6 0 0 1 -12 0"/>
+                  <path d="M5 8 L7 10 L11 6"/>
+                </svg>
+              </div>
+              <div>
+                <div class="stage-name">Tests</div>
+                <div class="stage-meta">uniqueness · referential · freshness · custom assertions</div>
+              </div>
+              <div class="stage-count">
+                <span class="stage-count-num">312</span>
+                <span class="stage-count-label">passing</span>
+              </div>
+              <div class="stage-check">
+                <svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6 L5 8.5 L9.5 3.5"/></svg>
+              </div>
+            </div>
+
+            <div class="stage-row hero">
+              <div class="stage-icon hero">
+                <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 1.5 L13 3.5 v3.5 c0 3.5 -2.4 6 -5 7 -2.6 -1 -5 -3.5 -5 -7 V3.5 L8 1.5z"/>
+                  <path d="M5.5 8 L7 9.5 L10.5 6"/>
+                </svg>
+              </div>
+              <div>
+                <div class="stage-name">Data quality</div>
+                <div class="stage-meta">column-level · lineage · ownership · 7 owners</div>
+              </div>
+              <div class="stage-count">
+                <span class="stage-count-num">99.8</span>
+                <span class="stage-count-label">overall</span>
+              </div>
+              <div class="stage-check">
+                <svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6 L5 8.5 L9.5 3.5"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--bone-line); display: flex; gap: 28px; font-family: 'Space Grotesk', sans-serif; font-size: 13px; color: var(--t3); font-feature-settings: 'tnum';">
+            <span>47 models</span>
+            <span>312 tests</span>
+            <span>3 freshness warnings</span>
+            <span style="margin-left: auto;">last build · 2m 14s</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 6: ARCHITECTURE (INK) — full bleed hero ============ -->
+  <section class="ink" data-label="06 Step 2 — Infrastructure">
+    <div style="position: absolute; top: 0; left: 0; right: 0; padding: 64px 112px 32px; display: flex; justify-content: space-between; align-items: flex-start; z-index: 2;">
+      <div style="display: flex; flex-direction: column; gap: 20px; max-width: 1300px;">
+        <span class="kicker"><span class="rom">Step 02</span><span class="bar"></span><span>Infrastructure</span></span>
+        <h2 class="display-md">A lakehouse architecture<br/>built for AI consumption.</h2>
+        <div style="display: flex; gap: 14px; align-items: center; font-size: 20px; color: var(--d2); flex-wrap: wrap;">
+          <span>Warehouse &amp; lakehouse design</span>
+          <span style="color: var(--d4);">·</span>
+          <span>ETL/ELT engineering: Fivetran, Airbyte, custom</span>
+          <span style="color: var(--d4);">·</span>
+          <span>Schema &amp; data modeling for AI consumption</span>
+        </div>
+      </div>
+      <div style="text-align: right; display: flex; flex-direction: column; gap: 10px; padding-top: 12px;">
+        <span class="kicker" style="margin: 0; justify-content: flex-end;"><span>Reference Architecture</span></span>
+        <div style="font-size: 20px; color: var(--d2);">Databricks · Snowflake · Microsoft Fabric</div>
+      </div>
+    </div>
+
+    <div class="lakehouse-diagram-wrap">
+      <div class="lakehouse-diagram">
+        <div class="canvas">
+
+          <svg class="svg-layer" viewBox="0 0 1500 920" preserveAspectRatio="none">
+            <defs>
+              <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0,0 L10,5 L0,10 z" fill="#2E5BF0"/>
+              </marker>
+              <marker id="arr-mid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0,0 L10,5 L0,10 z" fill="#6E6E78"/>
+              </marker>
+              <marker id="arr-faint" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0,0 L10,5 L0,10 z" fill="#3D3D44"/>
+              </marker>
+            </defs>
+
+            <g stroke="#3D3D44" stroke-width="1" fill="none">
+              <path d="M170 130 H 200" marker-end="url(#arr-faint)"/>
+              <path d="M170 250 H 200" marker-end="url(#arr-faint)"/>
+              <path d="M170 370 H 200" marker-end="url(#arr-faint)"/>
+              <path d="M170 490 H 200" marker-end="url(#arr-faint)"/>
+              <path d="M170 610 H 200" marker-end="url(#arr-faint)"/>
+              <path d="M170 730 H 200" marker-end="url(#arr-faint)"/>
+            </g>
+
+            <g stroke="#2E5BF0" stroke-width="1.4" fill="none">
+              <path class="flow-line" d="M374 235 C 397 235, 397 480, 420 480" stroke-dasharray="4 4" marker-end="url(#arr-blue)"/>
+              <path class="flow-line" d="M374 365 C 397 365, 397 480, 420 480" stroke-dasharray="4 4" marker-end="url(#arr-blue)"/>
+              <path class="flow-line" d="M374 495 C 397 495, 397 480, 420 480" stroke-dasharray="4 4" marker-end="url(#arr-blue)"/>
+            </g>
+
+            <g stroke="#2E5BF0" stroke-width="1.4" fill="none">
+              <path d="M500 480 H 540" marker-end="url(#arr-blue)"/>
+              <path d="M620 480 H 640" stroke="#3D3D44" stroke-dasharray="3 3"/>
+              <path d="M640 480 C 660 480, 660 425, 680 425" stroke-dasharray="3 3" marker-end="url(#arr-blue)"/>
+              <path d="M640 480 C 660 480, 660 535, 680 535" stroke-dasharray="3 3" marker-end="url(#arr-blue)"/>
+              <path d="M780 425 C 810 425, 810 480, 830 480" stroke-dasharray="3 3"/>
+              <path d="M780 535 C 810 535, 810 480, 830 480" stroke-dasharray="3 3"/>
+            </g>
+
+            <g stroke="#6E6E78" stroke-width="1" fill="none">
+              <path d="M483 290 V 350" marker-end="url(#arr-mid)"/>
+              <path d="M498 350 V 290" marker-end="url(#arr-mid)"/>
+              <path d="M663 290 V 350" marker-end="url(#arr-mid)"/>
+              <path d="M678 350 V 290" marker-end="url(#arr-mid)"/>
+            </g>
+
+            <g stroke="#2E5BF0" stroke-width="1.4" fill="none">
+              <path class="flow-line" stroke-dasharray="4 4" d="M910 480 C 925 480, 925 235, 940 235" marker-end="url(#arr-blue)"/>
+              <path class="flow-line" stroke-dasharray="4 4" d="M910 480 C 925 480, 925 375, 940 375" marker-end="url(#arr-blue)"/>
+              <path class="flow-line" stroke-dasharray="4 4" d="M910 480 C 925 480, 925 515, 940 515" marker-end="url(#arr-blue)"/>
+            </g>
+
+            <g stroke="#2E5BF0" stroke-width="1.2" fill="none" stroke-dasharray="3 3">
+              <path d="M1100 375 C 1118 375, 1118 445, 1136 445"/>
+              <path d="M1100 515 C 1118 515, 1118 445, 1136 445"/>
+            </g>
+
+            <g stroke="#2E5BF0" stroke-width="1.4" fill="none">
+              <path d="M1100 235 C 1215 235, 1215 130, 1330 130" marker-end="url(#arr-blue)"/>
+              <path d="M1100 235 C 1215 235, 1215 250, 1330 250" marker-end="url(#arr-blue)"/>
+            </g>
+
+            <g stroke="#2E5BF0" stroke-width="1.4" fill="none">
+              <path d="M1100 375 C 1215 375, 1215 370, 1330 370" marker-end="url(#arr-blue)"/>
+            </g>
+
+            <g stroke="#2E5BF0" stroke-width="1.4" fill="none">
+              <path d="M1296 445 C 1313 445, 1313 490, 1330 490" marker-end="url(#arr-blue)"/>
+            </g>
+
+            <g stroke="#2E5BF0" stroke-width="1.4" fill="none">
+              <path d="M1100 515 C 1215 515, 1215 610, 1330 610" marker-end="url(#arr-blue)"/>
+            </g>
+          </svg>
+
+          <div class="platform"></div>
+          <div class="platform-title">
+            <span><span class="corner">◇</span> <b>Data Intelligence Platform</b> <span class="corner">◇</span></span>
+          </div>
+
+          <div class="orchestration">
+            <span class="title">Orchestration</span>
+            <span class="sep">·</span><span class="item">scheduler</span>
+            <span class="sep">·</span><span class="item">dependencies</span>
+            <span class="sep">·</span><span class="item">retries</span>
+            <span class="sep">·</span><span class="item">observability</span>
+            <span class="sep">·</span><span class="item">alerting</span>
+          </div>
+
+          <div class="section-label" style="left:10px; top:-2px;"><span class="num">· 01</span>Data Sources</div>
+
+          <div class="card" style="left:10px; top:80px; width:160px; height:100px;">
+            <div class="icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6 v6 c0 1.66 3.58 3 8 3 s8-1.34 8-3 V6"/><path d="M4 12 v6 c0 1.66 3.58 3 8 3 s8-1.34 8-3 v-6"/></svg></div>
+            <div><div class="label">Data Warehouses</div><div class="meta">snowflake · bq · redshift</div></div>
+          </div>
+          <div class="card" style="left:10px; top:200px; width:160px; height:100px;">
+            <div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9 h16 M4 14 h16 M9 4 v16 M14 4 v16"/></svg></div>
+            <div><div class="label">On-Premises Systems</div><div class="meta">erp · legacy · mainframe</div></div>
+          </div>
+          <div class="card" style="left:10px; top:320px; width:160px; height:100px;">
+            <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="1.5"/><path d="M3 17 h18 M9 21 h6 M12 18 v3"/><path d="M9 10 l-2 2 2 2 M15 10 l2 2 -2 2"/></svg></div>
+            <div><div class="label">SaaS Applications</div><div class="meta">salesforce · stripe · hubspot</div></div>
+          </div>
+          <div class="card" style="left:10px; top:440px; width:160px; height:100px;">
+            <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M7 10 h2 M7 14 h2 M11 10 h6 M11 14 h6"/></svg></div>
+            <div><div class="label">Machine &amp; App Logs</div><div class="meta">syslog · datadog · k8s</div></div>
+          </div>
+          <div class="card" style="left:10px; top:560px; width:160px; height:100px;">
+            <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="1.5"/><path d="M3 18 l9 -7 9 7"/><circle cx="9" cy="10" r="1.4" fill="currentColor"/></svg></div>
+            <div><div class="label">Application Events</div><div class="meta">segment · kafka · webhooks</div></div>
+          </div>
+          <div class="card" style="left:10px; top:680px; width:160px; height:100px;">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 11 l9 -7 9 7"/><path d="M5 11 v8 h14 v-8"/><path d="M9 19 v-5 h6 v5"/></svg></div>
+            <div><div class="label">Mobile &amp; IoT Data</div><div class="meta">device · sensor · telemetry</div></div>
+          </div>
+
+          <div class="group" style="left:200px; top:160px; width:174px; height:430px;">
+            <div class="group-label"><span class="num">· 02</span>Ingestion</div>
+          </div>
+
+          <div class="card" style="left:210px; top:182px; width:154px; height:106px;">
+            <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7 v5 l3 2"/><path d="M4 4 l3 3 M20 4 l-3 3"/></svg></div>
+            <div><div class="label">Batch Ingestion</div><div class="meta">scheduled · idempotent</div></div>
+          </div>
+          <div class="card" style="left:210px; top:312px; width:154px; height:106px;">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 12 a8 8 0 0 1 14 -5"/><path d="M20 12 a8 8 0 0 1 -14 5"/><path d="M18 4 v3 h-3"/><path d="M6 20 v-3 h3"/></svg></div>
+            <div><div class="label">CDC Ingestion</div><div class="meta">change · replication</div></div>
+          </div>
+          <div class="card" style="left:210px; top:442px; width:154px; height:106px;">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 8 c5 0 5 4 10 4 s5 -4 10 -4"/><path d="M3 14 c5 0 5 4 10 4 s5 -4 10 -4" opacity="0.55"/><path d="M19 5 l3 3 -3 3"/></svg></div>
+            <div><div class="label">Streaming Ingestion</div><div class="meta">real-time · kafka · flink</div></div>
+          </div>
+
+          <div class="card" style="left:420px; top:182px; width:140px; height:106px;">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M9 5 h6 v6 h-6 z"/><path d="M3 13 h6 v6 h-6 z"/><path d="M15 13 h6 v6 h-6 z"/><path d="M12 11 v2 M9 16 h6"/></svg></div>
+            <div><div class="label">Data Engineering</div><div class="meta">dbt · spark · sql</div></div>
+          </div>
+          <div class="card" style="left:600px; top:182px; width:140px; height:106px;">
+            <div class="icon"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M7.5 7.5 L10.5 10.5 M16.5 7.5 L13.5 10.5 M7.5 16.5 L10.5 13.5 M16.5 16.5 L13.5 13.5"/></svg></div>
+            <div><div class="label">AI / ML</div><div class="meta">train · score · deploy</div></div>
+          </div>
+
+          <div class="group" style="left:400px; top:350px; width:520px; height:240px;">
+            <div class="group-label"><span class="num">· 03</span>Lakehouse pipeline</div>
+          </div>
+
+          <div class="node raw" style="left:420px; top:455px; width:80px; height:50px;">
+            <span class="node-tag">stg_</span><span class="node-name">RAW</span>
+          </div>
+          <div class="node" style="left:540px; top:455px; width:80px; height:50px;">
+            <span class="node-tag">ods_</span><span class="node-name">ODS</span>
+          </div>
+          <div class="node" style="left:680px; top:400px; width:100px; height:50px;">
+            <span class="node-tag">dim_</span><span class="node-name">Dimensions</span>
+          </div>
+          <div class="node" style="left:680px; top:510px; width:100px; height:50px;">
+            <span class="node-tag">fct_</span><span class="node-name">Facts</span>
+          </div>
+          <div class="node mart" style="left:830px; top:455px; width:80px; height:50px;">
+            <span class="node-tag">mart_</span><span class="node-name">Datamarts</span>
+          </div>
+
+          <div class="card" style="left:940px; top:182px; width:160px; height:106px;">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 6 h16 v4 h-16 z"/><path d="M4 14 h16 v4 h-16 z"/><circle cx="7" cy="8" r="0.8" fill="currentColor"/><circle cx="7" cy="16" r="0.8" fill="currentColor"/><path d="M11 8 h6 M11 16 h6"/></svg></div>
+            <div><div class="label">Serve</div><div class="meta">api · feature store</div></div>
+          </div>
+          <div class="card" style="left:940px; top:322px; width:160px; height:106px;">
+            <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="1.5"/><path d="M3 8 h18"/><circle cx="11" cy="13" r="2.5"/><path d="M13.5 15.5 L17 19"/></svg></div>
+            <div><div class="label">Dashboards</div><div class="meta">metrics · alerts</div></div>
+          </div>
+          <div class="card" style="left:940px; top:462px; width:160px; height:106px;">
+            <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="1.5"/><path d="M7 9 l-2 2 2 2 M13 9 l2 2 -2 2 M11 8 l-2 6"/></svg></div>
+            <div><div class="label">Query</div><div class="meta">sql · notebooks</div></div>
+          </div>
+
+          <div class="card" style="left:1136px; top:382px; width:160px; height:126px; border-color: rgba(240,237,229,0.14); background: linear-gradient(180deg, rgba(107,138,240,0.10), rgba(107,138,240,0.01));">
+            <div class="icon" style="color: var(--accent-bright);"><svg viewBox="0 0 24 24"><path d="M12 3 a4 4 0 0 0 -4 4 c0 2 1 3 1 5 v2 h6 v-2 c0 -2 1 -3 1 -5 a4 4 0 0 0 -4 -4 z"/><path d="M10 17 h4 M10 19 h4"/><path d="M5 6 l-1.5 -1.5 M19 6 l1.5 -1.5 M3 12 h-1.5 M22.5 12 H21"/></svg></div>
+            <div><div class="label">Natural-language query</div><div class="meta">ask in plain english</div></div>
+          </div>
+
+          <div class="section-label" style="left:1330px; top:-2px;">Consumers</div>
+
+          <div class="card" style="left:1330px; top:80px; width:160px; height:100px;">
+            <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14 h7 v7 h-7 z M16 17 l5 0 M18 15 l0 5"/></svg></div>
+            <div><div class="label">External Apps</div><div class="meta">embedded · partner</div></div>
+          </div>
+          <div class="card" style="left:1330px; top:200px; width:160px; height:100px;">
+            <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="4" rx="1"/><rect x="3" y="11" width="18" height="4" rx="1"/><rect x="3" y="17" width="18" height="4" rx="1"/><circle cx="6.5" cy="7" r="0.7" fill="currentColor"/><circle cx="6.5" cy="13" r="0.7" fill="currentColor"/><circle cx="6.5" cy="19" r="0.7" fill="currentColor"/></svg></div>
+            <div><div class="label">Operational DBs</div><div class="meta">postgres · mongo · redis</div></div>
+          </div>
+          <div class="card" style="left:1330px; top:320px; width:160px; height:100px;">
+            <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"/><circle cx="5" cy="17" r="2.5"/><circle cx="19" cy="17" r="2.5"/><path d="M12 8.5 V13 M12 13 L6.5 15.5 M12 13 l5.5 2.5"/></svg></div>
+            <div><div class="label">Data Sharing</div><div class="meta">delta share · clean rooms</div></div>
+          </div>
+          <div class="card" style="left:1330px; top:440px; width:160px; height:100px;">
+            <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 20 c0 -3.5 3 -6 7 -6 s7 2.5 7 6"/><rect x="3" y="13" width="4" height="3" rx="0.5"/></svg></div>
+            <div><div class="label">Business Users</div><div class="meta">finance · ops · gtm</div></div>
+          </div>
+          <div class="card" style="left:1330px; top:560px; width:160px; height:100px;">
+            <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="1.5"/><path d="M7 14 V11 M11 14 V8 M15 14 V12 M19 14 V9"/></svg></div>
+            <div><div class="label">BI Reporting</div><div class="meta">tableau · power bi · excel</div></div>
+          </div>
+
+          <div class="lakehouse-cap"><span><b>Unified · Open · Scalable</b> &nbsp; lakehouse architecture</span></div>
+
+          <div class="lakehouse">
+            <div class="col governance">
+              <div class="col-title">
+                <span class="name">Governance</span>
+                <span class="sub">acl · lineage · audit</span>
+              </div>
+              <div class="row">
+                <span class="chip">
+                  <span class="dot unity"></span>
+                  Unity Catalog
+                  <span class="meta">central metastore</span>
+                </span>
+              </div>
+              <div class="col-foot">row/column policies · pii masking · cross-workspace</div>
+            </div>
+            <div class="col">
+              <div class="col-title">
+                <span class="name">Open Storage</span>
+                <span class="sub">cloud-native · vendor-neutral</span>
+              </div>
+              <div class="row">
+                <span class="chip"><span class="dot delta"></span>Delta Lake<span class="meta">acid</span></span>
+                <span class="chip"><span class="dot parquet"></span>Parquet<span class="meta">columnar</span></span>
+                <span class="chip"><span class="dot iceberg"></span>Iceberg<span class="meta">schema evolution</span></span>
+              </div>
+              <div class="col-foot">cloud object store · format-agnostic · zero-copy</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 7: SHARED FOUNDATION (BONE) ============ -->
+  <section data-label="07 Step 3 — Shared">
+    <div class="slide-pad">
+      <span class="kicker"><span class="rom">Step 03</span><span class="bar"></span><span>Shared Foundation</span></span>
+
+      <h2 class="display-md" style="margin-bottom: 24px;">One data layer.<br/>Every project runs on it.</h2>
+      <p class="lede" style="max-width: 1300px;">
+        Every new initiative starts with the same painful cycle: find, clean, stitch. We end it. One unified, governed foundation, and every new project compounds on it.
+      </p>
+
+      <div style="margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end;">
+
+        <div style="display: flex; flex-direction: column; gap: 18px;">
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;">
+            <div style="background: var(--bone); border: 1px solid var(--bone-line-2); border-radius: 6px; padding: 16px 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset;">
+              <div style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; color: var(--t3); letter-spacing: 0.18em; text-transform: uppercase;">Consumer</div>
+              <div style="font-size: 19px; font-weight: 600; color: var(--t1);">AI / ML</div>
+            </div>
+            <div style="background: var(--bone); border: 1px solid var(--bone-line-2); border-radius: 6px; padding: 16px 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset;">
+              <div style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; color: var(--t3); letter-spacing: 0.18em; text-transform: uppercase;">Consumer</div>
+              <div style="font-size: 19px; font-weight: 600; color: var(--t1);">Automation</div>
+            </div>
+            <div style="background: var(--bone); border: 1px solid var(--bone-line-2); border-radius: 6px; padding: 16px 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset;">
+              <div style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; color: var(--t3); letter-spacing: 0.18em; text-transform: uppercase;">Consumer</div>
+              <div style="font-size: 19px; font-weight: 600; color: var(--t1);">Dashboards</div>
+            </div>
+            <div style="background: var(--bone); border: 1px solid var(--bone-line-2); border-radius: 6px; padding: 16px 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset;">
+              <div style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; color: var(--t3); letter-spacing: 0.18em; text-transform: uppercase;">Consumer</div>
+              <div style="font-size: 19px; font-weight: 600; color: var(--t1);">Operations</div>
+            </div>
+          </div>
+
+          <svg viewBox="0 0 600 36" style="width: 100%; height: 36px;">
+            <g stroke="rgba(20,18,28,0.18)" stroke-width="1" fill="none">
+              <path d="M75 0 L75 18 L300 18 L300 36"/>
+              <path d="M225 0 L225 18 L300 18"/>
+              <path d="M375 0 L375 18 L300 18"/>
+              <path d="M525 0 L525 18 L300 18 L300 36"/>
+            </g>
+            <polygon points="295,32 305,32 300,38" fill="#2547D6"/>
+          </svg>
+
+          <div class="canvas-chrome" style="padding: 28px 32px; background: linear-gradient(180deg, rgba(37,71,214,0.10) 0%, rgba(37,71,214,0.02) 100%); border-color: rgba(37,71,214,0.30);">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px;">
+              <div style="font-family: 'Space Grotesk', sans-serif; font-size: 13px; color: var(--accent); letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600;">Forestack Foundation Layer</div>
+              <div style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; color: var(--t3); font-feature-settings: 'tnum';">v2.4 · governed</div>
+            </div>
+            <div style="font-size: 28px; font-weight: 600; letter-spacing: -0.018em; line-height: 1.18; color: var(--t1); margin-bottom: 12px;">customer_360 · revenue · attribution · ops</div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; color: var(--t1); padding: 6px 10px; background: rgba(20,18,28,0.04); border-radius: 4px; font-feature-settings: 'tnum';">dim_customer</span>
+              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; color: var(--t1); padding: 6px 10px; background: rgba(20,18,28,0.04); border-radius: 4px; font-feature-settings: 'tnum';">fct_revenue</span>
+              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; color: var(--t1); padding: 6px 10px; background: rgba(20,18,28,0.04); border-radius: 4px; font-feature-settings: 'tnum';">fct_activity</span>
+              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; color: var(--t1); padding: 6px 10px; background: rgba(20,18,28,0.04); border-radius: 4px; font-feature-settings: 'tnum';">dim_account</span>
+              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; color: var(--t1); padding: 6px 10px; background: rgba(20,18,28,0.04); border-radius: 4px; font-feature-settings: 'tnum';">mart_finance</span>
+              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; color: var(--t1); padding: 6px 10px; background: rgba(20,18,28,0.04); border-radius: 4px; font-feature-settings: 'tnum';">mart_growth</span>
+              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; color: var(--t3); padding: 6px 10px;">+ 41 more</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column;">
+          <div class="num-row vert" style="padding: 20px 0;">
+            <span class="n">01</span>
+            <div class="body">
+              <h3>Standardized &amp; modeled</h3>
+              <p>Structured once, correctly, reused everywhere.</p>
+            </div>
+          </div>
+          <div class="num-row vert" style="padding: 20px 0;">
+            <span class="n">02</span>
+            <div class="body">
+              <h3>Production-ready by default</h3>
+              <p>Clean, documented, formatted for ML and analytics consumption.</p>
+            </div>
+          </div>
+          <div class="num-row vert" style="padding: 20px 0;">
+            <span class="n">03</span>
+            <div class="body">
+              <h3>Shared across teams</h3>
+              <p>Same definitions, same numbers. No reconciliation.</p>
+            </div>
+          </div>
+          <div class="num-row vert" style="padding: 20px 0;">
+            <span class="n">04</span>
+            <div class="body">
+              <h3>Built to compound</h3>
+              <p>Every project adds to the foundation. Things get faster, not slower.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 8: AI / ML / Automation (BONE) ============ -->
+  <section data-label="08 Step 4 — AI">
+    <div class="slide-pad">
+      <span class="kicker"><span class="rom">Step 04</span><span class="bar"></span><span>AI, ML &amp; Automation</span></span>
+
+      <h2 class="display-md" style="margin-bottom: 24px;">Now AI stops being<br/>a science experiment.</h2>
+      <p class="lede" style="max-width: 1400px;">With the foundation in place, models start delivering results your leadership team can act on.</p>
+
+      <div style="margin-top: 56px; display: grid; grid-template-columns: 1.2fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 24px; height: 540px;">
+
+        <div class="canvas-chrome" style="grid-row: span 2; padding: 32px 36px; display: flex; flex-direction: column; gap: 18px;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 13px; color: var(--accent); letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; font-feature-settings: 'tnum';">Featured · 01</div>
+            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; color: var(--t3); font-feature-settings: 'tnum'; letter-spacing: 0.12em; text-transform: uppercase;">FY26 · monthly</div>
+          </div>
+          <h3 style="font-size: 30px; font-weight: 600; letter-spacing: -0.018em; line-height: 1.1; color: var(--t1);">Revenue &amp; sales forecasting</h3>
+          <p style="font-size: 18px; line-height: 1.5; color: var(--t2);">Predictive models your CFO can confidently present to the board.</p>
+
+          <div style="flex: 1; min-height: 0; position: relative; margin-top: 8px; border-top: 1px solid var(--bone-line); padding-top: 18px;">
+            <svg viewBox="0 0 480 220" preserveAspectRatio="none" style="width: 100%; height: 100%;">
+              <g stroke="rgba(20,18,28,0.10)" stroke-width="0.5">
+                <line x1="0" y1="40" x2="480" y2="40"/>
+                <line x1="0" y1="90" x2="480" y2="90"/>
+                <line x1="0" y1="140" x2="480" y2="140"/>
+                <line x1="0" y1="190" x2="480" y2="190"/>
+              </g>
+              <rect x="0" y="60" width="480" height="20" fill="rgba(37,71,214,0.08)"/>
+              <line x1="0" y1="70" x2="480" y2="70" stroke="#2547D6" stroke-width="1" stroke-dasharray="4 4"/>
+              <text x="6" y="56" font-family="Space Grotesk" font-size="10" fill="#2547D6">target $24.8M</text>
+              <polyline points="0,180 40,178 80,170 120,165 160,160 200,150 240,148 280,140 320,135 360,128 400,122 440,118 480,112"
+                fill="none" stroke="#87838E" stroke-width="1.6"/>
+              <polyline points="0,170 30,165 60,150 90,140 120,128 150,120 180,108 210,100 240,90 270,82"
+                fill="none" stroke="#15131C" stroke-width="2.2"/>
+              <polyline points="270,82 300,72 330,62 360,55 390,48 420,42 450,38 480,34"
+                fill="none" stroke="#2547D6" stroke-width="2.4" stroke-dasharray="6 4"/>
+              <circle cx="270" cy="82" r="4" fill="#2547D6"/>
+              <text x="280" y="74" font-family="Space Grotesk" font-size="10" fill="#2547D6">today</text>
+            </svg>
+          </div>
+          <div style="display: flex; gap: 22px; padding-top: 12px; border-top: 1px solid var(--bone-line); font-family: 'Space Grotesk', sans-serif; font-size: 12px; color: var(--t3); letter-spacing: 0.08em; text-transform: uppercase;">
+            <span><span style="color: var(--t1);">●</span> Actual</span>
+            <span><span style="color: var(--accent);">●</span> Forecast</span>
+            <span><span style="color: var(--t3);">●</span> Prior QTR</span>
+          </div>
+        </div>
+
+        <div class="canvas-chrome" style="padding: 28px 30px;">
+          <div style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; color: var(--t3); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 14px;">02</div>
+          <h3 style="font-size: 24px; font-weight: 600; letter-spacing: -0.014em; line-height: 1.15; margin-bottom: 12px; color: var(--t1);">Churn prediction &amp; prevention</h3>
+          <p style="font-size: 17px; line-height: 1.5; color: var(--t2);">Identify at-risk customers early; trigger automated retention before they leave.</p>
+        </div>
+
+        <div class="canvas-chrome" style="padding: 28px 30px;">
+          <div style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; color: var(--t3); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 14px;">03</div>
+          <h3 style="font-size: 24px; font-weight: 600; letter-spacing: -0.014em; line-height: 1.15; margin-bottom: 12px; color: var(--t1);">Marketing mix modeling</h3>
+          <p style="font-size: 17px; line-height: 1.5; color: var(--t2);">Discover which channels actually drive ROI, and which just consume budget.</p>
+        </div>
+
+        <div class="canvas-chrome" style="padding: 28px 30px;">
+          <div style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; color: var(--t3); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 14px;">04</div>
+          <h3 style="font-size: 24px; font-weight: 600; letter-spacing: -0.014em; line-height: 1.15; margin-bottom: 12px; color: var(--t1);">Chat with your data</h3>
+          <div style="background: #FBFAF6; border: 1px solid var(--bone-line); border-radius: 6px; padding: 12px 14px; font-size: 14px; color: var(--t2); font-family: 'Space Grotesk', sans-serif; line-height: 1.4; box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset;">
+            <span style="color: var(--accent);">›</span> How is sales doing vs. forecast and prior quarter?
+          </div>
+        </div>
+
+        <div class="canvas-chrome" style="padding: 28px 30px;">
+          <div style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; color: var(--t3); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 14px;">05</div>
+          <h3 style="font-size: 24px; font-weight: 600; letter-spacing: -0.014em; line-height: 1.15; margin-bottom: 12px; color: var(--t1);">Custom AI &amp; automation</h3>
+          <p style="font-size: 17px; line-height: 1.5; color: var(--t2);">Anything worth predicting or automating, built on a foundation that holds.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 7b: CASE STUDY — Geo Targeting (BONE) ============ -->
+  <section data-label="07b Case · Geo Targeting">
+    <div class="slide-pad">
+      <div class="flex col gap-sm" style="max-width: 1100px;">
+        <span class="kicker"><span class="rom">Case Study</span><span class="bar"></span><span>Energy</span></span>
+        <h2 class="display-md">
+          Find the next million<br/>
+          <em>high-value customers</em>.
+        </h2>
+      </div>
+
+      <div style="margin-top: 40px; display: grid; grid-template-columns: 0.95fr 1.6fr; gap: 48px; align-items: start;">
+
+        <div style="display: flex; flex-direction: column;">
+          <div class="num-row vert" style="padding: 22px 0;">
+            <span class="n">01</span>
+            <div class="body">
+              <h3>The ask</h3>
+              <p>Sharpen audience segmentation. Find the highest-value geographies to target and zero in on them in new states.</p>
+            </div>
+          </div>
+          <div class="num-row vert" style="padding: 22px 0;">
+            <span class="n">02</span>
+            <div class="body">
+              <h3>What we built</h3>
+              <p>A geo-targeting tool that fuses US Census (income, housing, education, population) with solar &amp; EV adoption data, scored to a tunable composite fit at the ZIP level.</p>
+            </div>
+          </div>
+          <div class="num-row vert" style="padding: 22px 0;">
+            <span class="n">03</span>
+            <div class="body">
+              <h3>Outcome</h3>
+              <p>Identified <span style="color: var(--t1); font-weight: 600;">millions of households</span> projected to deliver <em>2–3× better CAC</em>. Marketing budget reassigned accordingly.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <span class="kicker" style="margin: 0;"><span class="rom">Fig. 02</span><span class="bar"></span><span>Geo Targeting Intelligence</span></span>
+            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 13px; color: var(--t3); letter-spacing: 0.16em; text-transform: uppercase;">CA · FL · TX · NY</div>
+          </div>
+          <div style="border: 1px solid var(--bone-line-2); border-radius: 4px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -30px rgba(20,18,28,0.30);">
+            <img src="assets/case-geotargeting.png" alt="Geo Targeting Intelligence"
+                 style="display: block; width: 100%; height: auto;" />
+          </div>
+          <div style="display: flex; gap: 28px; font-family: 'Space Grotesk', sans-serif; font-size: 13px; color: var(--t3); letter-spacing: 0.06em;">
+            <span><span style="color: var(--accent);">●</span> Composite Fit Score</span>
+            <span>Census · Solar · EV</span>
+            <span style="margin-left: auto;">tier-weighted</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 7c: CASE STUDY — Finance Analyst Agent (BONE) ============ -->
+  <section data-label="07c Case · Finance Agent">
+    <div class="slide-pad">
+      <div class="flex col gap-sm" style="max-width: 1100px;">
+        <span class="kicker"><span class="rom">Case Study</span><span class="bar"></span><span>SaaS Finance</span></span>
+        <h2 class="display-md">
+          Finance, answered<br/>
+          <em>in minutes, not days</em>.
+        </h2>
+      </div>
+
+      <div style="margin-top: 40px; display: grid; grid-template-columns: 0.95fr 1.6fr; gap: 48px; align-items: start;">
+
+        <div style="display: flex; flex-direction: column;">
+          <div class="num-row vert" style="padding: 22px 0;">
+            <span class="n">01</span>
+            <div class="body">
+              <h3>The ask</h3>
+              <p>Finance lives in Excel. Analytics owns the warehouse. Every board prep cycle stalled on exports, hand-offs, and re-cuts of the same data.</p>
+            </div>
+          </div>
+          <div class="num-row vert" style="padding: 22px 0;">
+            <span class="n">02</span>
+            <div class="body">
+              <h3>What we built</h3>
+              <p>A curated gold-layer dataset the agent can't get wrong, plus a finance-analyst agent with detailed instructions on how to reason and query it.</p>
+            </div>
+          </div>
+          <div class="num-row vert" style="padding: 22px 0;">
+            <span class="n">03</span>
+            <div class="body">
+              <h3>Outcome</h3>
+              <p>Finance now self-serves <span style="color: var(--t1); font-weight: 600;">board-ready insights in minutes</span>, with <em>zero analytics back-and-forth</em>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <span class="kicker" style="margin: 0;"><span class="rom">Fig. 03</span><span class="bar"></span><span>Finance Analyst Agent</span></span>
+            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 13px; color: var(--t3); letter-spacing: 0.16em; text-transform: uppercase;">NRR · Cohort · Q1</div>
+          </div>
+          <div style="border: 1px solid var(--bone-line-2); border-radius: 4px; overflow: hidden; background: #1f272d; box-shadow: 0 30px 60px -30px rgba(20,18,28,0.40); color: #e5e5e7; font-family: -apple-system, 'Helvetica Neue', sans-serif;">
+            <div style="padding: 18px 22px 20px;">
+              <div style="display: flex; justify-content: flex-end; margin-bottom: 12px;">
+                <div style="background: #6b4dd1; color: #fff; padding: 8px 14px; border-radius: 16px; font-size: 11.5px; line-height: 1.4; max-width: 78%;">
+                  What's our net revenue retention by cohort for Q1, and which segments are driving the drop in expansion?
+                </div>
+              </div>
+              <div style="color: #6b6b72; font-size: 10.5px; margin-bottom: 14px;">&gt; Thinking complete</div>
+              <div style="font-size: 12.5px; font-weight: 700; margin-bottom: 6px;">Net Revenue Retention Summary: Q1 2026</div>
+              <p style="font-size: 11px; line-height: 1.5; margin: 0 0 12px; color: #cfcfd3;">
+                <span style="font-weight: 700; color: #fff;">The 2025 cohort shows a concerning 88% NRR (-12.4% contraction), significantly worse than the 2024 cohort's 96% NRR (-4.2% contraction).</span>
+                Older cohorts (2021–2023) maintain healthy expansion with NRRs of 109–136%. <span style="color: #6b8ee6;">2</span>
+              </p>
+
+              <div style="border: 1px solid #4a5660; border-radius: 6px; padding: 10px 12px 8px; margin-bottom: 10px;">
+                <div style="font-size: 10.5px; font-weight: 700; margin-bottom: 6px;">Net Revenue Retention by Cohort Year (Q1 2026)</div>
+                <div style="display: grid; grid-template-columns: 1fr 56px; gap: 10px;">
+                  <div>
+                    <svg viewBox="0 0 460 150" xmlns="http://www.w3.org/2000/svg" style="display: block; width: 100%; height: auto;">
+                      <g stroke="#3a4651" stroke-width="0.5">
+                        <line x1="56" y1="6" x2="56" y2="118"/><line x1="91.45" y1="6" x2="91.45" y2="118"/>
+                        <line x1="126.91" y1="6" x2="126.91" y2="118"/><line x1="162.36" y1="6" x2="162.36" y2="118"/>
+                        <line x1="197.82" y1="6" x2="197.82" y2="118"/><line x1="233.27" y1="6" x2="233.27" y2="118"/>
+                        <line x1="268.73" y1="6" x2="268.73" y2="118"/><line x1="304.18" y1="6" x2="304.18" y2="118"/>
+                        <line x1="339.64" y1="6" x2="339.64" y2="118"/><line x1="375.09" y1="6" x2="375.09" y2="118"/>
+                        <line x1="410.55" y1="6" x2="410.55" y2="118"/><line x1="446" y1="6" x2="446" y2="118"/>
+                      </g>
+                      <g fill="#9b9ba1" font-size="7.5" text-anchor="end">
+                        <text x="50" y="20">2025</text><text x="50" y="42">2024</text><text x="50" y="64">2023</text>
+                        <text x="50" y="86">2022</text><text x="50" y="108">2021</text>
+                      </g>
+                      <rect x="74.43" y="12" width="87.93" height="16" fill="#a1373b"/>
+                      <text x="118.4" y="23.2" fill="#fff" font-size="7" text-anchor="middle" font-weight="600">-12.4</text>
+                      <rect x="132.58" y="34" width="29.78" height="16" fill="#c97a4a"/>
+                      <text x="147.5" y="45.2" fill="#fff" font-size="7" text-anchor="middle" font-weight="600">-4.2</text>
+                      <rect x="162.36" y="56" width="66.65" height="16" fill="#e7b06a"/>
+                      <text x="195.7" y="67.2" fill="#1a1a1a" font-size="7" text-anchor="middle" font-weight="600">9.4</text>
+                      <rect x="162.36" y="78" width="200.67" height="16" fill="#7fb56a"/>
+                      <text x="262.7" y="89.2" fill="#0b0b0c" font-size="7" text-anchor="middle" font-weight="600">28.3</text>
+                      <rect x="162.36" y="100" width="256.69" height="16" fill="#3d7a39"/>
+                      <text x="290.7" y="111.2" fill="#fff" font-size="7" text-anchor="middle" font-weight="600">36.2</text>
+                      <line x1="162.36" y1="6" x2="162.36" y2="118" stroke="#6a7480" stroke-width="0.6"/>
+                      <text x="159" y="14" fill="#9b9ba1" font-size="5.5" text-anchor="end" transform="rotate(-90 159 14)">100% NRR</text>
+                      <g fill="#9b9ba1" font-size="6.5" text-anchor="middle">
+                        <text x="56" y="129">-15</text><text x="91.45" y="129">-10</text><text x="126.91" y="129">-5</text>
+                        <text x="162.36" y="129">0</text><text x="197.82" y="129">5</text><text x="233.27" y="129">10</text>
+                        <text x="268.73" y="129">15</text><text x="304.18" y="129">20</text><text x="339.64" y="129">25</text>
+                        <text x="375.09" y="129">30</text><text x="410.55" y="129">35</text><text x="446" y="129">40</text>
+                      </g>
+                      <text x="251" y="143" fill="#cfcfd3" font-size="7" text-anchor="middle" font-weight="600">Net Revenue Retention (%)</text>
+                      <text x="12" y="62" fill="#cfcfd3" font-size="7" text-anchor="middle" font-weight="600" transform="rotate(-90 12 62)">Cohort Year</text>
+                    </svg>
+                  </div>
+                  <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding-top: 2px;">
+                    <div style="font-size: 7.5px; font-weight: 600; color: #cfcfd3;">nrr_percent</div>
+                    <div style="display: flex; gap: 4px;">
+                      <div style="width: 9px; height: 96px; background: linear-gradient(to bottom, #3d7a39 0%, #7fb56a 30%, #e7b06a 60%, #c97a4a 80%, #a1373b 100%); border-radius: 2px;"></div>
+                      <div style="height: 96px; font-size: 6.5px; color: #9b9ba1; display: flex; flex-direction: column; justify-content: space-between;">
+                        <span>30</span><span>20</span><span>10</span><span>0</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: flex-end; font-size: 9px; color: #6b6b72; margin-bottom: 10px;">
+                Source: <span style="color: #cfcfd3; margin-left: 5px;">▤ NRR by Cohort Year — Visualization Data</span>
+              </div>
+
+              <div style="font-size: 11.5px; font-weight: 700; margin-bottom: 5px;">Key Drivers of Expansion Drop</div>
+              <div style="font-size: 10.5px; font-weight: 700; margin-bottom: 4px;">1. Starter Plan Accounts Are Driving the Decline</div>
+              <p style="font-size: 10px; line-height: 1.5; margin: 0 0 4px; color: #cfcfd3;">
+                The <span style="font-weight: 700; color: #fff;">Starter</span> segment is the primary driver of poor NRR performance, showing severe contraction across recent cohorts:
+              </p>
+              <ul style="margin: 0 0 6px 16px; padding: 0; font-size: 10px; line-height: 1.55; color: #cfcfd3;">
+                <li><span style="font-weight: 700; color: #fff;">2025 cohort:</span> 64% NRR (-36% contraction) with ~2,850 accounts</li>
+                <li><span style="font-weight: 700; color: #fff;">2024 cohort:</span> 51% NRR (-49% contraction) with ~3,720 accounts</li>
+                <li><span style="font-weight: 700; color: #fff;">2023 cohort:</span> 44% NRR (-56% contraction) with ~4,580 accounts</li>
+              </ul>
+              <p style="font-size: 10px; line-height: 1.5; margin: 0 0 8px; color: #cfcfd3;">
+                This represents the largest segment by account count and is experiencing accelerating churn. <span style="color: #6b8ee6;">4</span>
+              </p>
+              <div style="font-size: 10.5px; font-weight: 700; margin-bottom: 4px;">2. Growth Plans Also Show Negative Expansion</div>
+              <p style="font-size: 10px; line-height: 1.5; margin: 0 0 4px; color: #cfcfd3;">
+                Growth plans exhibit moderate contraction, though less severe than Starter:
+              </p>
+              <ul style="margin: 0 0 0 16px; padding: 0; font-size: 10px; line-height: 1.55; color: #cfcfd3;">
+                <li><span style="font-weight: 700; color: #fff;">2025 cohort:</span> 86% NRR (-14% contraction)</li>
+                <li><span style="font-weight: 700; color: #fff;">2024 cohort:</span> 79% NRR (-21% contraction)</li>
+              </ul>
+            </div>
+          </div>
+          <div style="display: flex; gap: 28px; font-family: 'Space Grotesk', sans-serif; font-size: 13px; color: var(--t3); letter-spacing: 0.06em;">
+            <span><span style="color: var(--accent);">●</span> Gold-layer dataset</span>
+            <span>Agent · Reasoning · Charts</span>
+            <span style="margin-left: auto;">board-ready</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 9: WHY FORESTACK (BONE) ============ -->
+  <section data-label="09 Why Forestack">
+    <div class="slide-pad">
+      <div style="display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 96px; height: 100%; align-items: stretch;">
+
+        <div style="display: flex; flex-direction: column; height: 100%;">
+          <span class="kicker"><span class="rom">№ 09</span><span class="bar"></span><span>Why Forestack</span></span>
+
+          <h2 class="display-md">Five roles.<br/>One partner.</h2>
+
+          <p class="lede" style="margin-top: 32px; font-size: 24px; max-width: 620px;">
+            All the data capability your stage actually needs, without standing up an in-house team to get there.
+          </p>
+
+          <div style="margin-top: auto; padding-top: 32px; border-top: 1px solid var(--bone-line-2);">
+            <div style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 24px;">
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <span style="font-family: 'Space Grotesk', sans-serif; font-size: 13px; color: var(--t3); letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500;">Hire the team</span>
+                <span style="font-size: 64px; font-weight: 600; letter-spacing: -0.035em; color: var(--t3); line-height: 1; text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--t3); font-feature-settings: 'tnum';">$500K+</span>
+                <span style="font-size: 16px; color: var(--t3);">per year, fully loaded</span>
+              </div>
+              <div style="font-size: 32px; color: var(--t3); padding: 0 4px 16px; line-height: 1;">→</div>
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <span style="font-family: 'Space Grotesk', sans-serif; font-size: 13px; color: var(--accent); letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500;">Forestack</span>
+                <span style="font-size: 64px; font-weight: 600; letter-spacing: -0.035em; color: var(--accent); line-height: 1; font-feature-settings: 'tnum';">$4K<span style="font-size: 26px; color: var(--t2); font-weight: 500; letter-spacing: 0;"> /mo</span></span>
+                <span style="font-size: 16px; color: var(--t2);">starts month one</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column;">
+          <div class="num-row vert hero" style="padding: 24px 0;">
+            <span class="n" style="font-size: 36px;">01</span>
+            <div class="body">
+              <h3>Five roles, one partner</h3>
+              <p>Data engineering, analytics engineering, BI, data science and ML, under a single embedded engagement, without the headcount.</p>
+            </div>
+          </div>
+          <div class="num-row vert" style="padding: 24px 0;">
+            <span class="n" style="font-size: 36px; color: var(--t3);">02</span>
+            <div class="body">
+              <h3>Technical depth meets business context</h3>
+              <p>Real operating experience in finance, marketing and sales. Insights tie directly to revenue, not just to the dashboard.</p>
+            </div>
+          </div>
+          <div class="num-row vert" style="padding: 24px 0;">
+            <span class="n" style="font-size: 36px; color: var(--t3);">03</span>
+            <div class="body">
+              <h3>Proven at scale</h3>
+              <p>Helped build the data function behind a <span style="color: var(--t1); font-weight: 600;">$50M+ ARR</span> company from the inside. Same rigor, applied to your stage.</p>
+            </div>
+          </div>
+          <div class="num-row vert" style="padding: 24px 0;">
+            <span class="n" style="font-size: 36px; color: var(--t3);">04</span>
+            <div class="body">
+              <h3>Stage-appropriate</h3>
+              <p>What you need now, not an enterprise buildout you'll pay for, install slowly, and never fully use.</p>
+            </div>
+          </div>
+          <div class="num-row vert" style="padding: 24px 0;">
+            <span class="n" style="font-size: 36px; color: var(--t3);">05</span>
+            <div class="body">
+              <h3>Fast time to impact</h3>
+              <p>Most engagements deliver actionable insights inside the first month, not the first quarter.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 9b: THE FIVE ROLES (BONE) ============ -->
+  <section data-label="09b The Five Roles">
+    <div class="slide-pad">
+      <span class="kicker"><span class="rom">№ 09</span><span class="bar"></span><span>The Five Roles</span></span>
+
+      <h2 class="display" style="margin-bottom: 24px;">
+        What a senior data team<br/>actually <em>does</em>.
+      </h2>
+      <p class="lede" style="max-width: 1300px;">
+        Five disciplines. One embedded engagement. Each one is its own hire in-house — together, they're what turns raw data into decisions.
+      </p>
+
+      <div style="margin-top: auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px;">
+
+        <div style="background: var(--bone); border: 1px solid var(--bone-line-2); border-radius: 6px; padding: 32px 28px; display: flex; flex-direction: column; gap: 20px; min-height: 420px; box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 8px 24px -16px rgba(20,18,28,0.10);">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid var(--bone-line);">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 600; color: var(--accent); letter-spacing: -0.02em; font-feature-settings: 'tnum';">01</span>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 500; color: var(--t3); letter-spacing: 0.22em; text-transform: uppercase;">Foundation</span>
+          </div>
+          <h3 style="font-size: 26px; font-weight: 600; color: var(--t1); letter-spacing: -0.018em; line-height: 1.15;">Data<br/>Engineering</h3>
+          <p style="font-size: 16px; line-height: 1.5; color: var(--t2);">The plumbing. Ingest from every source, land it reliably, keep it moving.</p>
+          <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 1px solid var(--bone-line);">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 500; color: var(--t3); letter-spacing: 0.2em; text-transform: uppercase;">Looks like</span>
+            <span style="font-size: 14px; color: var(--t2); line-height: 1.5;">Lakehouse · pipelines · governance</span>
+          </div>
+        </div>
+
+        <div style="background: var(--bone); border: 1px solid var(--bone-line-2); border-radius: 6px; padding: 32px 28px; display: flex; flex-direction: column; gap: 20px; min-height: 420px; box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 8px 24px -16px rgba(20,18,28,0.10);">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid var(--bone-line);">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 600; color: var(--accent); letter-spacing: -0.02em; font-feature-settings: 'tnum';">02</span>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 500; color: var(--t3); letter-spacing: 0.22em; text-transform: uppercase;">Modeling</span>
+          </div>
+          <h3 style="font-size: 26px; font-weight: 600; color: var(--t1); letter-spacing: -0.018em; line-height: 1.15;">Analytics<br/>Engineering</h3>
+          <p style="font-size: 16px; line-height: 1.5; color: var(--t2);">Raw tables become trusted, defined business entities the whole company shares.</p>
+          <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 1px solid var(--bone-line);">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 500; color: var(--t3); letter-spacing: 0.2em; text-transform: uppercase;">Looks like</span>
+            <span style="font-size: 14px; color: var(--t2); line-height: 1.5;">Models · metrics · semantic layer</span>
+          </div>
+        </div>
+
+        <div style="background: var(--bone); border: 1px solid var(--bone-line-2); border-radius: 6px; padding: 32px 28px; display: flex; flex-direction: column; gap: 20px; min-height: 420px; box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 8px 24px -16px rgba(20,18,28,0.10);">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid var(--bone-line);">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 600; color: var(--accent); letter-spacing: -0.02em; font-feature-settings: 'tnum';">03</span>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 500; color: var(--t3); letter-spacing: 0.22em; text-transform: uppercase;">Visibility</span>
+          </div>
+          <h3 style="font-size: 26px; font-weight: 600; color: var(--t1); letter-spacing: -0.018em; line-height: 1.15;">Business<br/>Intelligence</h3>
+          <p style="font-size: 16px; line-height: 1.5; color: var(--t2);">Dashboards executives actually open, with numbers that match across the room.</p>
+          <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 1px solid var(--bone-line);">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 500; color: var(--t3); letter-spacing: 0.2em; text-transform: uppercase;">Looks like</span>
+            <span style="font-size: 14px; color: var(--t2); line-height: 1.5;">Dashboards · KPIs · reporting</span>
+          </div>
+        </div>
+
+        <div style="background: var(--bone); border: 1px solid var(--bone-line-2); border-radius: 6px; padding: 32px 28px; display: flex; flex-direction: column; gap: 20px; min-height: 420px; box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 8px 24px -16px rgba(20,18,28,0.10);">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid var(--bone-line);">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 600; color: var(--accent); letter-spacing: -0.02em; font-feature-settings: 'tnum';">04</span>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 500; color: var(--t3); letter-spacing: 0.22em; text-transform: uppercase;">Insight</span>
+          </div>
+          <h3 style="font-size: 26px; font-weight: 600; color: var(--t1); letter-spacing: -0.018em; line-height: 1.15;">Data<br/>Science</h3>
+          <p style="font-size: 16px; line-height: 1.5; color: var(--t2);">Forecasts, segmentation, root-cause analysis. The work behind the big decisions.</p>
+          <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 1px solid var(--bone-line);">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 500; color: var(--t3); letter-spacing: 0.2em; text-transform: uppercase;">Looks like</span>
+            <span style="font-size: 14px; color: var(--t2); line-height: 1.5;">Forecasts · analysis · prediction</span>
+          </div>
+        </div>
+
+        <div style="background: var(--bone); border: 1.5px solid var(--accent); border-radius: 6px; padding: 32px 28px; display: flex; flex-direction: column; gap: 20px; min-height: 420px; box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 14px 32px -18px rgba(37,71,214,0.22);">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid var(--bone-line);">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 600; color: var(--accent); letter-spacing: -0.02em; font-feature-settings: 'tnum';">05</span>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 500; color: var(--accent); letter-spacing: 0.22em; text-transform: uppercase;">Production</span>
+          </div>
+          <h3 style="font-size: 26px; font-weight: 600; color: var(--t1); letter-spacing: -0.018em; line-height: 1.15;">ML &amp; AI<br/>Engineering</h3>
+          <p style="font-size: 16px; line-height: 1.5; color: var(--t2);">Models and agents shipped into operations. Not stuck in a notebook.</p>
+          <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 1px solid var(--bone-line);">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 500; color: var(--t3); letter-spacing: 0.2em; text-transform: uppercase;">Looks like</span>
+            <span style="font-size: 14px; color: var(--t2); line-height: 1.5;">ML · agents · automation</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 9c: FOUNDER (INK) ============ -->
+  <section class="ink" data-label="09c Founder">
+    <div style="position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; z-index: 2;">
+
+      <div style="position: relative; display: flex; align-items: center; justify-content: center; padding: 56px;">
+        <img src="assets/new_pp_linkedin.png" alt="Mark Zalzal"
+             style="max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 4px; image-rendering: -webkit-optimize-contrast;" />
+      </div>
+
+      <div style="padding: 100px 100px; display: flex; flex-direction: column; gap: 36px; justify-content: center; min-width: 0; overflow: hidden;">
+        <span class="kicker"><span>Who you're working with</span></span>
+
+        <h2 style="font-size: 88px; line-height: 1.02; letter-spacing: -0.036em; font-weight: 600; color: var(--d1);">
+          Your problem<br/>becomes <span class="accent">mine</span>.
+        </h2>
+
+        <div style="display: flex; flex-direction: column; gap: 22px; max-width: 720px;">
+          <p style="font-size: 22px; line-height: 1.55; color: var(--d2);">
+            I've built the data function inside multiple companies: the prediction models behind GTM strategy, the forecasts the CFO defended to the board, and the analyses behind their biggest decisions.
+          </p>
+          <p style="font-size: 22px; line-height: 1.55; color: var(--d2);">
+            We bring that same dedication to every client we work with. Success isn't measured in deliverables shipped. It's measured in your team winning with what we've built.
+          </p>
+        </div>
+
+        <div class="rule" style="margin-top: 12px;"></div>
+
+        <span class="footer-brand">Mark Zalzal<span class="dot">·</span>Founder &amp; Principal, Forestack</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 10: ENGAGEMENT (BONE) — locked header ============ -->
+  <section data-label="10 Engagement">
+    <div class="slide-pad">
+      <span class="kicker"><span class="rom">№ 10</span><span class="bar"></span><span>Engagement Models</span></span>
+
+      <h2 class="display" style="margin-bottom: 64px;">
+        Engage on <em>your terms.</em>
+      </h2>
+
+      <div class="engage-grid" style="margin-top: auto;">
+
+        <article class="engage-card">
+          <div class="engage-eyebrow">
+            <span class="ec-num">01</span>
+            <span class="ec-label">Dedicated Data Team</span>
+            <span class="ec-meta">end-to-end</span>
+          </div>
+          <div class="engage-price">
+            <span class="ep-num">$4,000</span>
+            <span class="ep-unit">/ month, starting</span>
+          </div>
+          <p class="engage-lede">Senior, on retainer. We sit inside your operating cadence, building and maintaining the data layer your business runs on.</p>
+          <div class="engage-list">
+            <span class="el-label">Included</span>
+            <ul>
+              <li>All four steps: trust, infrastructure, foundation, AI</li>
+              <li>Embedded experts across engineering, analytics, BI, DS</li>
+              <li>Governance, pipelines, tool integration</li>
+              <li>Predictive AI models</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="engage-card">
+          <div class="engage-eyebrow">
+            <span class="ec-num">02</span>
+            <span class="ec-label">Project-Based</span>
+            <span class="ec-meta">scoped phase</span>
+          </div>
+          <div class="engage-price">
+            <span class="ep-num">Custom</span>
+            <span class="ep-unit">fixed fee</span>
+          </div>
+          <p class="engage-lede">One outcome, one fixed timeline. A board-ready forecast. A customer 360. An AI analyst. Done.</p>
+          <div class="engage-list">
+            <span class="el-label">Included</span>
+            <ul>
+              <li>Data quality audits &amp; governance frameworks</li>
+              <li>Infrastructure modernization &amp; migration</li>
+              <li>Unified data layer design &amp; implementation</li>
+              <li>AI/ML model builds, dashboards, automation</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 11: NEXT STEPS (BONE) — locked header ============ -->
+  <section data-label="11 Next Steps">
+    <div class="slide-pad">
+      <span class="kicker"><span class="rom">№ 11</span><span class="bar"></span><span>Next Steps</span></span>
+
+      <h2 class="display" style="font-size: 100px; line-height: 0.96; letter-spacing: -0.040em;">
+        Start with a<br/><em>complimentary review.</em>
+      </h2>
+      <p class="lede" style="margin-top: 36px; max-width: 1300px;">
+        A single working session. We review your stack and the highest-leverage opportunities. You leave with an honest read, whether or not we work together.
+      </p>
+
+      <div style="margin-top: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px;">
+        <div class="canvas-chrome" style="padding: 32px 28px; display: flex; flex-direction: column; gap: 14px; min-height: 260px;">
+          <div style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; color: var(--accent); font-weight: 600; letter-spacing: -0.024em; font-feature-settings: 'tnum';">01</div>
+          <h3 style="font-size: 26px; font-weight: 600; letter-spacing: -0.014em; line-height: 1.15; color: var(--t1);">Data Stack Review</h3>
+          <p style="font-size: 18px; line-height: 1.5; color: var(--t2);">Assessment of your current tools, pipelines, and infrastructure.</p>
+        </div>
+        <div class="canvas-chrome" style="padding: 32px 28px; display: flex; flex-direction: column; gap: 14px; min-height: 260px;">
+          <div style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; color: var(--accent); font-weight: 600; letter-spacing: -0.024em; font-feature-settings: 'tnum';">02</div>
+          <h3 style="font-size: 26px; font-weight: 600; letter-spacing: -0.014em; line-height: 1.15; color: var(--t1);">Data Quality Check</h3>
+          <p style="font-size: 18px; line-height: 1.5; color: var(--t2);">How reliable and accessible your data is today.</p>
+        </div>
+        <div class="canvas-chrome" style="padding: 32px 28px; display: flex; flex-direction: column; gap: 14px; min-height: 260px;">
+          <div style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; color: var(--accent); font-weight: 600; letter-spacing: -0.024em; font-feature-settings: 'tnum';">03</div>
+          <h3 style="font-size: 26px; font-weight: 600; letter-spacing: -0.014em; line-height: 1.15; color: var(--t1);">Opportunity Mapping</h3>
+          <p style="font-size: 18px; line-height: 1.5; color: var(--t2);">Where better data has the most immediate impact on growth.</p>
+        </div>
+        <div class="canvas-chrome" style="padding: 32px 28px; display: flex; flex-direction: column; gap: 14px; min-height: 260px;">
+          <div style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; color: var(--accent); font-weight: 600; letter-spacing: -0.024em; font-feature-settings: 'tnum';">04</div>
+          <h3 style="font-size: 26px; font-weight: 600; letter-spacing: -0.014em; line-height: 1.15; color: var(--t1);">Fit Evaluation</h3>
+          <p style="font-size: 18px; line-height: 1.5; color: var(--t2);">Honest assessment of whether Forestack fits your stage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 12: LET'S TALK (INK) ============ -->
+  <section class="ink" data-label="12 Let's Talk">
+    <div class="slide-pad" style="padding: 100px 112px;">
+      <div class="flex between items-center">
+        <img src="assets/forestack-logo-white.svg" alt="Forestack" style="height: 32px;" />
+        <span class="kicker" style="margin: 0;"><span class="live-dot"></span><span>Begin</span></span>
+      </div>
+
+      <div class="grow flex col" style="justify-content: center; gap: 56px;">
+        <h2 class="cta-h">
+          Let's <span class="accent">talk</span>.
+        </h2>
+
+        <div class="contact-grid">
+          <div class="cell" style="padding-left: 0;">
+            <div class="label">Web</div>
+            <a href="https://forestack.ca">forestack.ca</a>
+          </div>
+          <div class="cell">
+            <div class="label">Email</div>
+            <a href="mailto:mark@forestack.ca">mark@forestack.ca</a>
+          </div>
+          <div class="cell">
+            <div class="label">Phone</div>
+            <a href="tel:+15813056589">+1 (581) 305-6589</a>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn-pill" href="mailto:mark@forestack.ca?subject=Forestack%20%E2%80%94%20Review">
+            <span>Request a review</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn-pill ghost" href="https://calendar.notion.so/meet/markzalzal/q8z24lfr">
+            <span>Book a 30-min intro</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="flex between items-end">
+        <span class="footer-brand">A senior data &amp; AI agency.<span class="dot">·</span>Founder-led.<span class="dot">·</span>Embedded.</span>
+        <span class="footer-brand">Mark Zalzal · Founder</span>
+      </div>
+    </div>
+  </section>
+
+</deck-stage>
+
+</body>
+</html>
